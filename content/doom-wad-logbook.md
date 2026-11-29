@@ -2326,5 +2326,16 @@ The following table lists all WADs in the order in which I have played them and 
 <td>Spectacular graphics/textures, interesting levels, loads of fun - at least with CozyDoom</td>
 <td>****</td>
 </tr>
+<tr>
+<td>210</td>
+<td><a href="https://doomwiki.org/wiki/Constriction:_1024">Constriction: 1024</a></td>
+<td>II</td>
+<td>Boom</td>
+<td>2024</td>
+<td>32</td>
+<td>1</td>
+<td>Very interesting concept and beautiful graphics but it starts to become annoying in the later game when enemies spawn all the time around you in the smallest spaces. Played it through with iddqd because it is worth it.</td>
+<td>****</td>
+</tr>
 </tbody>
 </table>
