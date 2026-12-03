@@ -34,7 +34,7 @@ A Doom map is a flat drawing with heights attached: points, lines, the two faces
 - [Appendix: quick reference](#appendix-quick-reference)
 - [Further reading](#further-reading)
 
-## Introduction
+## Introduction {#introduction}
 
 Every wall, room, door, lift and staircase in a Doom map comes down to five lists of records: points, lines, line sides, floor areas and objects. Once you know those five lists and how the engine reads them, every feature is a clever arrangement of them plus a number that says "do something when touched".
 
@@ -73,7 +73,7 @@ This book teaches the classic binary format first, because every other format is
 
 Most mappers draw in a map editor. **Ultimate Doom Builder** is the standard on Windows (it also runs under Wine); **Eureka** is a lighter editor for Linux, macOS and Windows; **SLADE** edits WAD contents (lumps, textures, graphics, text). The editor runs a **node builder** (ZDBSP, ZokumBSP, BSP) to produce the derived data of Chapter 8, and a **source port** such as dsda-doom, Woof! or GZDoom to test the map. Chapter 17 covers this workflow.
 
-## Part I · Chapter 1: WAD files and lumps
+## Part I · Chapter 1: WAD files and lumps {#part-i-chapter-1-wad-files-and-lumps}
 
 A WAD ("Where's All the Data") is a flat archive of named blobs called **lumps**. There are no folders and no compression: a header, the lump data, and a directory that lists each lump's name, position and size. Maps, wall textures, floor images, sprites, sounds, music, the colour palette and the menu graphics are all lumps.
 
@@ -103,7 +103,7 @@ Some lumps are found not by name but by where they sit. A **marker** is a lump w
 
 Everything between a pair of markers forms a **namespace**: a flat named `STEP1` and a patch named `STEP1` are different things. A lump placed outside its markers is invisible to the engine, which is the most common cause of a "texture/flat not found" error in a new PWAD.
 
-## Part I · Chapter 2: The map lumps
+## Part I · Chapter 2: The map lumps {#part-i-chapter-2-the-map-lumps}
 
 A map is found by position, not by name. The marker lump `MAP01` (or `E1M1`) is followed by exactly these ten lumps, in this order. A missing or misplaced one makes the map fail to load.
 
@@ -144,7 +144,7 @@ VERTEXES   (x, y)    SIDEDEFS   textures, offsets, sector
 
 There is no list of rooms and no polygon per sector. A sector is whatever area is enclosed by the sidedefs that point at it. This is the single most important idea in Doom mapping, and Chapter 6 returns to it.
 
-## Part I · Chapter 3: Resource lumps
+## Part I · Chapter 3: Resource lumps {#part-i-chapter-3-resource-lumps}
 
 A map only names its textures, flats and thing types; the pictures and behaviour behind those names live in other lumps, usually in the IWAD. A mapper meets these most often.
 
@@ -186,7 +186,7 @@ So `STARTAN3` is a 128 × 128 texture made from one or two patches. A PWAD that 
 
 In the original games, several of these rules are hard-coded: MAP07 lowers tag 666 when all mancubi die and raises tag 667 when all arachnotrons die; leaving MAP15 by its secret exit leads to MAP31; MAP30's exit ends the game. UMAPINFO is the portable way to change such rules for your own maps.
 
-## Part II · Chapter 4: Vertices, linedefs and sidedefs
+## Part II · Chapter 4: Vertices, linedefs and sidedefs {#part-ii-chapter-4-vertices-linedefs-and-sidedefs}
 
 The map is drawn top-down with straight lines. A **vertex** is a point, a **linedef** joins two vertices, and each linedef has one or two **sidedefs** that say what the wall looks like from that side and which sector lies on that side.
 
@@ -256,7 +256,7 @@ Picture yourself standing in sector A looking across a two-sided line into secto
 
 So a step needs a lower texture on the side facing the lower floor, and a lintel above a doorway needs an upper texture on the side facing the higher ceiling. The other side's upper and lower are only seen from the other sector. Chapter 5 covers how these strips are aligned and what goes wrong when one is missing.
 
-## Part II · Chapter 5: Textures on walls
+## Part II · Chapter 5: Textures on walls {#part-ii-chapter-5-textures-on-walls}
 
 Getting textures right is half the look of a map. This chapter covers what happens when a texture is missing, how textures are aligned, and the special cases: sky, see-through middles, animations and switches.
 
@@ -312,7 +312,7 @@ Animated textures and flats are ranges of names cycled by the engine: `NUKAGE1`�
 
 Switches are texture pairs: `SW1BRCOM` (off) and `SW2BRCOM` (on). When a player uses a line whose upper, lower or middle texture is a listed switch texture, the engine swaps it with its partner and plays the switch sound. A repeatable switch swaps back after one second. The texture only gives the visual; the action comes from the linedef's special (Chapter 10).
 
-## Part II · Chapter 6: Sectors
+## Part II · Chapter 6: Sectors {#part-ii-chapter-6-sectors}
 
 A **sector** is an area of floor with one floor height, one ceiling height, one light level and one pair of flats. Rooms, steps, door slabs, lift platforms, window sills, pools and the top of every crate are sectors. Doom has no rooms above rooms: at any (x, y) point there is exactly one floor and one ceiling.
 
@@ -391,7 +391,7 @@ Damage hits once every 32 tics (about 1 s) while the player stands on the floor;
 
 A tag is just a number. A linedef with special 62 (lift) and tag 7 lowers every sector with tag 7. Many sectors can share a tag and move together; a sector can have only one tag. Some tag numbers are reserved by the game rules: 666 and 667 for the boss deaths of MAP07 and the Doom 1 episode ends. Keep tags unique per feature and you will never trigger the wrong thing.
 
-## Part II · Chapter 7: Things
+## Part II · Chapter 7: Things {#part-ii-chapter-7-things}
 
 A **thing** is anything that is not architecture: player starts, monsters, weapons, ammo, health, keys, lamps, corpses, barrels, teleport destinations. The record is five int16 values.
 
@@ -473,7 +473,7 @@ Decorations (lamps, torches, trees, corpses, hanging bodies) have their own numb
 - **Multiple player 1 starts** are allowed: the last one spawns the player, and every earlier one spawns a **voodoo doll**, a lifeless copy that takes damage for the player and can trigger lines (Chapter 16).
 - Items are not solid: they may overlap each other and stand anywhere the player can reach, as long as they are inside a sector.
 
-## Part II · Chapter 8: The node builder
+## Part II · Chapter 8: The node builder {#part-ii-chapter-8-the-node-builder}
 
 The geometry you author is not what the engine draws. A 1993 PC could not sort hundreds of walls by distance 35 times a second, so Doom precomputes a **binary space partition** (BSP) of the map. A separate program, the **node builder**, takes your vertices, linedefs, sidedefs and sectors and writes `SEGS`, `SSECTORS`, `NODES`, `REJECT` and `BLOCKMAP`. Without them the map does not load. Common node builders are ZDBSP (built into Ultimate Doom Builder), ZokumBSP and the original BSP.
 
@@ -512,7 +512,7 @@ The original engine has hard limits that crash or glitch a map: more than 128 vi
 - **REJECT can be used as a trick.** A hand-edited reject table can stop monsters in one area from ever seeing another. It is rarely needed and easy to break; leave it to the node builder.
 - **Odd rendering bugs** (walls missing at some angles, a "slime trail" of the wrong flat along a line) are usually node-builder rounding issues on very long or diagonal lines; splitting the line or using another node builder fixes them.
 
-## Part III · Chapter 9: The engine at play
+## Part III · Chapter 9: The engine at play {#part-iii-chapter-9-the-engine-at-play}
 
 With geometry, things and nodes in place, the engine runs the game at 35 tics per second. This chapter covers the rules a mapper builds against: how things move, see, shoot and hear.
 
@@ -551,7 +551,7 @@ This is the mapper's main tool for pacing: whole rooms of monsters stay where th
 
 An awake monster walks towards its target in one of eight directions, re-deciding every few steps, and attacks when it can see the target. It is not a pathfinder: it cannot plan a route around a long wall and gets stuck behind obstacles, on the wrong side of a fence or on ledges it cannot step down. When a monster is hit by another monster, it may turn to fight it ("infighting"), which the player can use. Teleport lines and lifts work for monsters too when the special allows it (Chapter 10).
 
-## Part III · Chapter 10: Actions: specials, triggers and tags
+## Part III · Chapter 10: Actions: specials, triggers and tags {#part-iii-chapter-10-actions-specials-triggers-and-tags}
 
 All interactivity in the classic format runs through one mechanism: a linedef's **special** number, which also fixes its **trigger type**, and its **tag**.
 
@@ -625,7 +625,7 @@ The low 3 bits are always the trigger: 0 W1, 1 WR, 2 S1, 3 SR, 4 G1, 5 GR, 6 D1,
 
 Editors such as Ultimate Doom Builder have a dialog that builds the number from these choices; nobody adds the bits by hand. Generalized doors add delay and lock choices, generalized stairs a step size and direction (Chapter 13), and generalized crushers a speed and a silent option.
 
-## Part IV · Chapter 11: Doors
+## Part IV · Chapter 11: Doors {#part-iv-chapter-11-doors}
 
 A Doom door is a thin sector whose ceiling rests on its floor. Opening it raises the ceiling to **4 units below the lowest neighbouring ceiling**; closing lowers it back to the floor. Nothing moves sideways, so every door slides up.
 
@@ -689,7 +689,7 @@ A keycard and a skull key of the same colour open the same doors. Boom generaliz
 
 Generalized doors (0x3C00–0x3FFF) let you choose speed (slow to turbo), kind (open-wait-close, open-stay, close-stay, close-wait-open), the wait time (1, 4, 9 or 30 s) and whether monsters can open them, with any of the eight trigger types. A shootable door that opens fast and closes after 9 seconds is one number away.
 
-## Part IV · Chapter 12: Lifts and moving floors
+## Part IV · Chapter 12: Lifts and moving floors {#part-iv-chapter-12-lifts-and-moving-floors}
 
 Everything in this chapter is a sector whose floor (or ceiling) moves when a tagged line is triggered. What differs is where it goes, whether it comes back, and whether it repeats.
 
@@ -754,7 +754,7 @@ The crusher sector needs its normal ceiling where you want the top of the stroke
 
 The ceiling versions of the floor specials exist as well: **41** (S1) lowers a ceiling to the floor (a trap that closes a passage), **40** (W1) raises a ceiling to the highest neighbour ceiling, **44** (W1) lowers it to 8 above the floor. Raising a ceiling reveals what was hidden above, such as a cage or a closet that opens from the top.
 
-## Part IV · Chapter 13: Stairs
+## Part IV · Chapter 13: Stairs {#part-iv-chapter-13-stairs}
 
 ### Static stairs
 
@@ -795,7 +795,7 @@ A builder can raise stairs out of a pool to a bridge, or out of the floor of a p
 
 Generalized stairs (0x3000–0x33FF) choose the trigger, speed (slow to turbo), step size (4, 8, 16 or 24), **direction** (up or down) and whether to ignore the floor-flat rule. Going **down** gives a lowering staircase: a flat floor that sinks away under the player into a flight of steps, each lower than the one before. Since a step down can be any size, the bottom can end far below the start. As with any one-way drop, make sure there is a way back up or that the player does not need to return.
 
-## Part IV · Chapter 14: Windows, switches and light
+## Part IV · Chapter 14: Windows, switches and light {#part-iv-chapter-14-windows-switches-and-light}
 
 ### Windows
 
@@ -834,7 +834,7 @@ Light is per sector, so lighting is drawn with sectors:
 
 Keep important things readable: the player should see the edge of a pit, a key and the way on. Darkness is for atmosphere and ambush, not for hiding the path.
 
-## Part IV · Chapter 15: Boom effects
+## Part IV · Chapter 15: Boom effects {#part-iv-chapter-15-boom-effects}
 
 Boom added a set of **transfer** and **effect** specials that work differently from doors and lifts: they are not triggered by the player. They act from the moment the level starts, on the sectors with the line's tag, and most of them read a property from the line itself (its length and direction, its texture names) or from the line's own sector. The line is usually placed in a small, sealed **control sector** outside the playable map, where the player never sees it.
 
@@ -882,7 +882,7 @@ Special **242** gives the tagged sectors a second, "fake" floor and ceiling: the
 - **242** can tint a whole area through its colormaps without any water: set the control sector's floor below the real floor and name a colormap in the middle texture slot.
 - Give every effect line a real, unique tag. Tag 0 is not "all sectors"; most of these specials then do nothing, and some act on unexpected sectors.
 
-## Part IV · Chapter 16: Teleporters, secrets, closets, voodoo dolls and exits
+## Part IV · Chapter 16: Teleporters, secrets, closets, voodoo dolls and exits {#part-iv-chapter-16-teleporters-secrets-closets-voodoo-dolls-and-exits}
 
 ### Teleporters
 
@@ -931,7 +931,7 @@ Mappers use voodoo dolls as a scripting device: put a doll in a sealed room on a
 
 In Doom II the secret exit of MAP15 leads to MAP31, the secret exit of MAP31 to MAP32, and both secret maps return to MAP16; a secret exit on any other map leads to the next map. MAP30's exit ends the game. UMAPINFO can redefine all of this, including the intermission texts (Chapter 3). Make exits obvious: an `EXIT` sign over the door, a distinctive switch room, a teleporter-like pad.
 
-## Part V · Chapter 17: Workflow
+## Part V · Chapter 17: Workflow {#part-v-chapter-17-workflow}
 
 ### Choose a target first
 
@@ -970,7 +970,7 @@ The **complevel** (compatibility level) tells PrBoom-family ports which engine's
 
 A release is a PWAD with the map(s), any new textures, flats, music and the info lumps, plus a text file with the title, the author, the target port and complevel, the maps included, credits for any resources you used (texture packs and music are other people's work), and the build time. Test the final file once more from a clean install with only the IWAD, so no missing resource slips through.
 
-## Part V · Chapter 18: Designing a good map
+## Part V · Chapter 18: Designing a good map {#part-v-chapter-18-designing-a-good-map}
 
 The mechanics of the earlier chapters make a map that works. These are the habits that make one people enjoy.
 
@@ -1021,7 +1021,7 @@ The same map must play on all skills. Put the core monsters on every skill, add 
 - **Scale**: rooms and corridors in the sizes the player expects (Introduction). Very large empty areas look sparse; very tight ones are frustrating with monsters in them.
 - **Readable gates**: doors look like doors, switches like switches, lifts like lifts, secret walls like walls with a subtle hint.
 
-## Appendix: quick reference
+## Appendix: quick reference {#appendix-quick-reference}
 
 ### Key numbers
 
@@ -1144,7 +1144,7 @@ Boom additions most used: 213/261 light transfer, 223 friction, 224/225/226 wind
 | 15 / 18 / 19 / 20 / 21 | Dead player / zombie / shotgun guy / imp / demon | no |
 | 24 | Pool of blood and flesh | no |
 
-## Further reading
+## Further reading {#further-reading}
 
 The numbers and rules in this book were checked against the first three sources below. Where documentation and engine disagree (the timings of sector types 12 and 13, for example), the engine code wins, because it is what actually runs.
 
