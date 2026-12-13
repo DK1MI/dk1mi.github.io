@@ -1,13 +1,20 @@
 ---
-title: Doom Mapping: How Maps Are Built 
+title: Doom Mapping: How Maps Are Built
 date: 2026-12-03
 ---
 
-A Doom map is a flat drawing with heights attached: points, lines, the two faces of each line, floor areas and objects. This book explains each of those pieces, how they are stored in a WAD file, how the engine turns them into a world you can play, and how mappers combine them into doors, lifts, stairs, traps and secrets.
+A Doom map is a flat drawing with heights attached: points, lines, the two faces of each line, floor areas and objects. The first half of this book is the theory: what those pieces are, how they are stored in a WAD file, how the engine turns them into a world you can play, and how mappers combine them into doors, lifts, stairs, traps and secrets. The second half is the practice: the two tools almost every mapper uses, SLADE and Ultimate Doom Builder, what each of them can do, and step-by-step recipes for building every feature from the first half with them.
+
+### Updates
+
+**2026-12-13:** Added the practical half (Parts VI to IX): SLADE, Ultimate Doom Builder, a cookbook of recipes (doors, secrets, hurt floors, teleporters, Boom effects, custom textures, level info, music) and a chapter on balancing ammo, health and armour.
 
 ## Contents
 
 - [Introduction](#introduction)
+
+**Theory**
+
 - **Part I: The WAD**
   - [Chapter 1: WAD files and lumps](#part-i-chapter-1-wad-files-and-lumps)
   - [Chapter 2: The map lumps](#part-i-chapter-2-the-map-lumps)
@@ -31,6 +38,30 @@ A Doom map is a flat drawing with heights attached: points, lines, the two faces
 - **Part V: Making maps**
   - [Chapter 17: Workflow](#part-v-chapter-17-workflow)
   - [Chapter 18: Designing a good map](#part-v-chapter-18-designing-a-good-map)
+
+**Practice**
+
+- **Part VI: SLADE**
+  - [Chapter 19: What SLADE is](#part-vi-chapter-19-what-slade-is)
+  - [Chapter 20: Graphics: patches, textures, flats and sprites](#part-vi-chapter-20-graphics-patches-textures-flats-and-sprites)
+  - [Chapter 21: Text, sound and music lumps](#part-vi-chapter-21-text-sound-and-music-lumps)
+- **Part VII: Ultimate Doom Builder**
+  - [Chapter 22: What Ultimate Doom Builder is, and setting it up](#part-vii-chapter-22-what-ultimate-doom-builder-is-and-setting-it-up)
+  - [Chapter 23: Drawing and editing in 2D](#part-vii-chapter-23-drawing-and-editing-in-2d)
+  - [Chapter 24: Properties, actions and tags](#part-vii-chapter-24-properties-actions-and-tags)
+  - [Chapter 25: Visual mode](#part-vii-chapter-25-visual-mode)
+  - [Chapter 26: Checking, exploring and testing](#part-vii-chapter-26-checking-exploring-and-testing)
+- **Part VIII: Recipes**
+  - [Chapter 27: A first map from start to finish](#part-viii-chapter-27-a-first-map-from-start-to-finish)
+  - [Chapter 28: Doors, keys and switches](#part-viii-chapter-28-doors-keys-and-switches)
+  - [Chapter 29: Lifts, stairs, bridges and crushers](#part-viii-chapter-29-lifts-stairs-bridges-and-crushers)
+  - [Chapter 30: Hurt floors, secrets, teleporters, traps and exits](#part-viii-chapter-30-hurt-floors-secrets-teleporters-traps-and-exits)
+  - [Chapter 31: Boom features step by step](#part-viii-chapter-31-boom-features-step-by-step)
+  - [Chapter 32: Custom textures, flats, skies and animations](#part-viii-chapter-32-custom-textures-flats-skies-and-animations)
+  - [Chapter 33: Level info and music](#part-viii-chapter-33-level-info-and-music)
+- **Part IX: Balancing and release**
+  - [Chapter 34: Balancing ammo, health and armour](#part-ix-chapter-34-balancing-ammo-health-and-armour)
+  - [Chapter 35: Packaging and release](#part-ix-chapter-35-packaging-and-release)
 - [Appendix: quick reference](#appendix-quick-reference)
 - [Further reading](#further-reading)
 
@@ -38,13 +69,22 @@ A Doom map is a flat drawing with heights attached: points, lines, the two faces
 
 Every wall, room, door, lift and staircase in a Doom map comes down to five lists of records: points, lines, line sides, floor areas and objects. Once you know those five lists and how the engine reads them, every feature is a clever arrangement of them plus a number that says "do something when touched".
 
-The book has five parts:
+The book has two halves. The **theory** half (Parts I to V) explains how maps work, independent of any tool:
 
 - **Part I, the WAD.** What a WAD file is, what a lump is, and which lumps make up a map and its resources.
 - **Part II, map geometry.** Vertices, linedefs, sidedefs, sectors, things, and what the node builder adds.
 - **Part III, the engine at play.** How movement, sight, sound and actions work, so you know what you are building against.
 - **Part IV, building blocks.** One chapter per construction: doors, lifts, stairs, windows, switches, lights, Boom effects, teleporters, secrets and exits.
-- **Part V, making maps.** The workflow from first sketch to release, and the design habits that make a map good to play. An appendix collects the numbers you look up most.
+- **Part V, making maps.** The workflow from first sketch to release, and the design habits that make a map good to play.
+
+The **practice** half (Parts VI to IX) shows how to do it with real tools:
+
+- **Part VI, SLADE.** The WAD editor: lumps, graphics, textures, flats, sprites, text lumps, sound and music.
+- **Part VII, Ultimate Doom Builder.** The map editor: setting it up, drawing in 2D, properties and actions, the 3D visual mode, checks and testing.
+- **Part VIII, recipes.** Step by step: a first map, doors, keys, switches, lifts, stairs, bridges, crushers, hurt floors, secrets, teleporters, traps, exits, every common Boom effect, custom textures and skies, level names and music.
+- **Part IX, balancing and release.** How much ammo, health and armour a map needs, and how to package and publish it.
+
+The recipes refer back to the theory chapters for the "why"; read the theory once, then keep the recipes open while you build. An appendix collects the numbers you look up most.
 
 ### Map formats
 
@@ -71,7 +111,7 @@ This book teaches the classic binary format first, because every other format is
 
 ### Tools
 
-Most mappers draw in a map editor. **Ultimate Doom Builder** is the standard on Windows (it also runs under Wine); **Eureka** is a lighter editor for Linux, macOS and Windows; **SLADE** edits WAD contents (lumps, textures, graphics, text). The editor runs a **node builder** (ZDBSP, ZokumBSP, BSP) to produce the derived data of Chapter 8, and a **source port** such as dsda-doom, Woof! or GZDoom to test the map. Chapter 17 covers this workflow.
+Most mappers draw in a map editor. **Ultimate Doom Builder** (UDB) is the standard; it runs on Windows and, through Mono, on Linux. **Eureka** is a lighter editor for Linux, macOS and Windows. **SLADE** edits WAD contents (lumps, textures, graphics, text). The editor runs a **node builder** (ZenNode, ZDBSP, ELFBSP, BSP) to produce the derived data of Chapter 8, and a **source port** such as dsda-doom, Woof! or GZDoom to test the map. Chapter 17 covers this workflow in general; Parts VI and VII cover SLADE and UDB in detail.
 
 ## Part I, Chapter 1: WAD files and lumps {#part-i-chapter-1-wad-files-and-lumps}
 
@@ -475,7 +515,7 @@ Decorations (lamps, torches, trees, corpses, hanging bodies) have their own numb
 
 ## Part II, Chapter 8: The node builder {#part-ii-chapter-8-the-node-builder}
 
-The geometry you author is not what the engine draws. A 1993 PC could not sort hundreds of walls by distance 35 times a second, so Doom precomputes a **binary space partition** (BSP) of the map. A separate program, the **node builder**, takes your vertices, linedefs, sidedefs and sectors and writes `SEGS`, `SSECTORS`, `NODES`, `REJECT` and `BLOCKMAP`. Without them the map does not load. Common node builders are ZDBSP (built into Ultimate Doom Builder), ZokumBSP and the original BSP.
+The geometry you author is not what the engine draws. A 1993 PC could not sort hundreds of walls by distance 35 times a second, so Doom precomputes a **binary space partition** (BSP) of the map. A separate program, the **node builder**, takes your vertices, linedefs, sidedefs and sectors and writes `SEGS`, `SSECTORS`, `NODES`, `REJECT` and `BLOCKMAP`. Without them the map does not load. Common node builders are ZenNode, ZDBSP and ELFBSP (all shipped with Ultimate Doom Builder), ZokumBSP and the original BSP.
 
 ### BSP: splitting the map in two, again and again
 
@@ -957,6 +997,8 @@ The **complevel** (compatibility level) tells PrBoom-family ports which engine's
 6. **Build nodes and test** from the editor, starting at the spot you just changed.
 7. **Run the map check** (unclosed sectors, missing textures, unknown textures, stuck things, lines without sidedefs) and fix everything it reports.
 
+Part VIII walks through each of these steps in Ultimate Doom Builder.
+
 ### Testing
 
 - **Play every skill level**, including pistol start: the player may arrive with nothing.
@@ -1020,6 +1062,1172 @@ The same map must play on all skills. Put the core monsters on every skill, add 
 - **Detail with purpose**: trim on doors, light fixtures with light pools, supports under ledges, steps with step textures. Detail that hides the route or snags the player is worse than none.
 - **Scale**: rooms and corridors in the sizes the player expects (Introduction). Very large empty areas look sparse; very tight ones are frustrating with monsters in them.
 - **Readable gates**: doors look like doors, switches like switches, lifts like lifts, secret walls like walls with a subtle hint.
+
+## Part VI, Chapter 19: What SLADE is {#part-vi-chapter-19-what-slade-is}
+
+**SLADE** ("SLADE It's a Doom Editor") is the archive editor of the Doom community. A map editor works on one map; SLADE works on the whole file. It lists every lump in a WAD (or every file in a PK3 or folder), recognises what each one is from its content, and opens a matching editor for it. It is free, open source, and runs on Windows, Linux and macOS.
+
+### What you use SLADE for
+
+| Task | Where in SLADE |
+| --- | --- |
+| Look inside any WAD, PK3 or folder; add, delete, rename and reorder lumps | The archive tab: entry list and entry panel |
+| Turn PNG images into Doom patches, flats and sprites with the right palette | Graphics panel, **Convert to…** |
+| Set sprite and weapon offsets | **Modify Gfx Offsets** |
+| Create and edit wall textures (`TEXTURE1`, `PNAMES`) | **Texture Editor** |
+| Look at palettes, build colormaps | Palette panel |
+| Write text lumps: `UMAPINFO`, `DEHACKED`, `SWANTBLS`, `MAPINFO`, `DECORATE` | Text panel with syntax highlighting |
+| Build `ANIMATED` and `SWITCHES` | Compile a `SWANTBLS` text lump |
+| Import sounds and music, convert WAV to Doom sound and MUS to MIDI | Audio panel and entry menu |
+| Find unused or duplicated resources and lumps that override the IWAD | **Archive → Maintenance** |
+| Start the archive in a source port | **Archive → Run Archive** |
+| Edit maps | A built-in map editor. UDB is the more complete one, and this book uses UDB for maps |
+
+Use SLADE for everything **except** drawing the map, and UDB for drawing it. A typical project has both open: UDB on the map WAD, SLADE on the resource WAD next to it.
+
+### The window
+
+- **Archive Manager** (left): open archives, recent files and bookmarks.
+- **Archive tabs** (centre): each open archive gets a tab. On the left of a tab is the **entry list**: name, size, type and index. The type is detected from the content, not the name. On the right is the **entry panel** for the selected entry: an image view for graphics, a text editor for text, a player for audio, a hex view for anything unknown.
+- **Toolbars and the right-click menu** follow the selection: graphics get a Gfx toolbar, text gets find and fold buttons, and the right-click menu offers the conversions that fit the selected entries.
+
+Changes are kept in memory until you save the archive (**File → Save**); entries with unsaved changes are marked in the list, and **Revert** throws away the changes to one entry. SLADE has undo for most edits, but keep a copy of the file before big maintenance steps.
+
+### The base resource archive
+
+Most of what you add to a PWAD refers to the IWAD: textures use IWAD patches, graphics conversion needs `PLAYPAL`, a new `TEXTURE1` must contain all IWAD textures (Chapter 3). So the first thing to set up in SLADE is the **base resource archive**: **Edit → Set Base Resource Archive**, add your `DOOM2.WAD` (or Freedoom) to the list and select it. SLADE then:
+
+- uses its palette for every graphics conversion and preview;
+- shows IWAD patches and textures in the texture editor and patch browser;
+- can import the IWAD's texture definitions into a new `TEXTURE1`;
+- compares your archive with it in the maintenance tools.
+
+### Archives: WAD, PK3, folder
+
+| Archive | What it is | Use it for |
+| --- | --- | --- |
+| WAD | The classic flat list of lumps (Chapter 1) | Vanilla, Boom and MBF21 maps: what dsda-doom, Woof! and Chocolate Doom load |
+| PK3 | A ZIP file with folders (`textures/`, `flats/`, `sprites/`, `maps/`, `music/` …) | ZDoom-family ports (GZDoom, UZDoom) and a few others; folders replace the markers |
+| Folder | A directory on disk laid out like a PK3 | Working copies of PK3 projects, for example under version control |
+
+For a Boom or MBF21 project, stay with WAD. Create one with **File → New Archive → WAD**.
+
+### Working with entries
+
+- **New Entry** (Archive menu or toolbar) creates an empty lump with a name you type. That is how you make markers: create `P_START`, `P_END`, `FF_START`, `FF_END` and so on as empty entries.
+- **Import Files** adds files from disk; in a WAD each entry is named after its file, cut to 8 characters. Dragging files in from a file manager works too.
+- **Move Up / Move Down** (or drag) changes the order. Order matters in a WAD: markers, map lumps and the frames of animations (Chapter 3) depend on it.
+- **Rename**, **Rename Each** (a batch, one name per entry), **Delete**, **Export** (the raw lump) and **Export as PNG** (graphics).
+- **Copy and paste** works between archives: textures, flats, sounds or a whole map (its marker and all its lumps) can be copied from one WAD into another.
+
+A map in a WAD is a marker followed by its lumps (Chapter 2). SLADE recognises the marker as a map, shows its format and can open it in its own map editor. When you copy or move a map, take the marker and all its lumps together and never reorder the lumps inside it.
+
+### Maintenance
+
+**Archive → Maintenance** holds the clean-up tools for before a release:
+
+| Tool | What it does |
+| --- | --- |
+| Remove Unused Patches | Deletes patches no texture uses |
+| Remove Unused Textures | Deletes texture definitions no map in this archive uses (check that no other WAD of your project needs them) |
+| Remove Unused Flats | Deletes flats no map in this archive uses |
+| Check Duplicate Entry Names / Content | Lists entries that share a name or identical data |
+| Remove Entries Duplicated from IWAD | Deletes lumps that are identical to the IWAD's: they only make the file larger |
+| Check Entries Overridden from IWAD | Lists your lumps that replace IWAD lumps, so you can confirm each one is intended |
+
+The right-click menu of a `TEXTURE1` entry adds **Find Texture Errors** (textures that refer to missing patches). Run the tools on a copy, then test the map again.
+
+### Run Archive
+
+**Archive → Run Archive** starts a source port with the archive loaded on top of the base resource. Add your ports once in the dialog (the executable and a parameters template), then pick one, the map to start on, and extra command line options such as `-complevel 9` or `-skill 3`. It is the quickest way to check a texture, a sound or a `UMAPINFO` change without going through the map editor.
+
+## Part VI, Chapter 20: Graphics: patches, textures, flats and sprites {#part-vi-chapter-20-graphics-patches-textures-flats-and-sprites}
+
+Doom draws with a 256-colour palette (Chapter 3). Every image you bring in ends up as palette indexes. SLADE does that conversion and stores the result in the formats the engine reads.
+
+### Graphics formats
+
+| SLADE format | Used for | Notes |
+| --- | --- | --- |
+| **Doom Gfx** | Patches, sprites, menu, status bar and intermission graphics | Column-based, with transparency and x/y offsets |
+| **Doom Flat** | Floors and ceilings | Raw 64 × 64 (4096 bytes), no header, no transparency |
+| PNG | Your source files; graphics for ports that read PNG directly | Keep the PNGs as sources, convert to the Doom formats for a Boom WAD |
+
+SLADE shows the detected format in the entry list. A PNG imported into a WAD stays a PNG until you convert it. Some modern ports display PNG patches, but Doom Gfx and Doom Flat work in every port.
+
+### Converting an image
+
+1. Make or find the picture at its final size: power-of-two widths for wall patches (64, 128, 256), exactly 64 × 64 for flats. Smooth gradients and colours far from the Doom palette band and shift when reduced to 256 colours; adjust them in the source picture.
+2. **Archive → Import Files** and pick the PNGs. Move them between the right markers (next section).
+3. Select the entries, right-click → **Graphics → Convert to…** (also on the Gfx toolbar).
+4. In the dialog pick the target format (**Doom Gfx** for patches and sprites, **Doom Flat** for flats) and the palette (the base resource's `PLAYPAL` by default), and say how transparency is handled: keep the PNG's alpha channel, or make one colour (often cyan, 0,255,255) transparent. Check the preview, then convert.
+5. Look at the result at 100 % zoom: every pixel now has the nearest palette colour. If an area turns into the wrong colour family, fix the source picture rather than the palette.
+
+The Gfx panel also has **Colour Remap** (replace a range of palette colours by another range: the classic way to make a red, blue or green variant of a texture), **Colourise**, **Tint**, **Mirror**, **Flip**, **Rotate** and **Crop**. They work on Doom Gfx directly, so you can make variants inside SLADE.
+
+### Where graphics go: markers
+
+| Kind | Markers | Name |
+| --- | --- | --- |
+| Patches (parts of wall textures) | `P_START` … `P_END` (or `PP_START`/`PP_END`) | Any 8 characters; textures refer to it through `PNAMES` |
+| Flats | `FF_START` … `FF_END` (or `F_START`/`F_END`) | Any 8 characters; the name is what the map uses |
+| Sprites | `SS_START` … `SS_END` (or `S_START`/`S_END`) | Four letters, frame letter, rotation digit, e.g. `POSSA1` |
+| Colormaps (Boom) | `C_START` … `C_END` | Any 8 characters; the name is what a 242 line uses |
+| Menu, status bar, intermission and title graphics | No markers | Fixed names, e.g. `TITLEPIC`, `INTERPIC`, `M_DOOM` |
+
+Boom-family ports merge the `FF_` and `SS_` lists of PWADs with the IWAD's, so a PWAD can add a few flats or sprites without copying all of the IWAD's. Vanilla Doom cannot do that without merging tools; for Boom targets, use the double-letter markers and do not worry about it.
+
+### Making a wall texture
+
+A wall texture is a definition in `TEXTURE1` that places one or more patches on a canvas (Chapter 3). SLADE's **Texture Editor** edits `TEXTURE1`/`TEXTURE2` and `PNAMES` together.
+
+**Once per project, set up the texture lumps:**
+
+1. Open the resource WAD in SLADE and choose **Archive → Texture Editor**.
+2. If the WAD has no texture definitions yet, SLADE asks how to create them. Choose **Import from Base Resource Archive**. That copies the IWAD's `PNAMES` and `TEXTURE1` (and `TEXTURE2` for Doom 1) into your WAD. Your `TEXTURE1` replaces the IWAD's completely, so it must hold the IWAD textures as well as yours; importing them keeps every stock texture working.
+3. Save the archive.
+
+**Adding a texture made of one patch** (the common case):
+
+1. Import the PNG between `P_START` and `P_END` and convert it to Doom Gfx.
+2. Right-click the patch → **Add to TEXTUREx**. SLADE adds the patch to `PNAMES` and creates a texture with the patch's name and size, the patch at 0,0.
+3. Alternatively, in the Texture Editor, use **New Texture from Patch** and pick the patch in the patch browser, which shows the patches of your archive and of the base resource.
+
+**Building a composite texture** (several patches on one canvas):
+
+1. In the Texture Editor, **New Texture**: name (up to 8 characters), width and height. For vanilla, keep heights at 128 or less and use powers of two; Boom-family ports accept other sizes, but a texture only tiles cleanly vertically when its height is a power of two.
+2. **Add Patch**: pick a patch, then drag it on the canvas or type its x and y position. Add more patches; the patch list sets their drawing order (**Bring Forward**, **Send Back**).
+3. This is how you make new textures from IWAD art without drawing anything: a door patch with a coloured strip on each side becomes a key door, a switch panel set into a wall patch becomes a switch texture of the size you need.
+4. Save in the Texture Editor (that writes `TEXTURE1` and `PNAMES` into the archive), then save the archive.
+
+The patch's own offsets do not matter inside a texture; only its position on the canvas counts. In vanilla, a middle texture on a two-sided line must be a single-patch texture (Chapter 5); in Boom-family ports any composite works.
+
+### Making a flat
+
+1. Make a 64 × 64 PNG. Flats in this format are always exactly that size.
+2. Import it between `FF_START` and `FF_END`, convert it to **Doom Flat**.
+3. The entry name is the flat name you pick in UDB. To animate flats, see Chapter 32.
+
+Flats tile on a fixed 64-unit world grid, so a flat with a strong pattern must match at its edges. Check it tiled in UDB's visual mode.
+
+### Sprites and offsets
+
+A sprite's **offsets** decide where it stands. The x offset is the horizontal centre (usually half the width); the y offset is how far the top of the image is above the floor (usually the image height, minus a few pixels so the feet sink into the floor). Select the sprite and use **Modify Gfx Offsets**: it has automatic settings for monsters, projectiles and weapons. You can also drag the image in the graphics view with offsets shown. Patches used in textures ignore offsets; sprites, weapon graphics and status bar graphics depend on them.
+
+A sprite on its own only replaces an existing sprite of the same name. A new decoration or monster needs `DEHACKED` (or, in ZDoom-family ports, `DECORATE` or ZScript) to tell the engine which sprite it uses.
+
+### Palettes and colormaps
+
+Open `PLAYPAL` and SLADE shows its 14 palettes. You rarely change the palette: every IWAD graphic was drawn for it. What you do need for Boom's deep water and fog are extra **colormaps** (Chapter 3): tables that map each colour to a tinted, darker one. The palette panel's **Generate Colormaps** builds such tables from the palette; a tinted colormap is the "underwater" look. Put the lump between `C_START` and `C_END` and give it an 8-character name such as `WATERMAP`; that name goes into a 242 line's texture slot (Chapter 31).
+
+## Part VI, Chapter 21: Text, sound and music lumps {#part-vi-chapter-21-text-sound-and-music-lumps}
+
+### Text lumps
+
+Any lump that holds text opens in SLADE's text editor, with syntax highlighting for the formats SLADE knows (`MAPINFO`, `DECORATE`, ZScript, `ANIMDEFS`, ACS and more), find and replace, and code folding. To create one, use **New Entry**, give it the lump name, and type. The text lumps that matter for Boom and MBF21 maps:
+
+| Lump | What it does | Chapter |
+| --- | --- | --- |
+| `UMAPINFO` | Map names, music, sky, next and secret maps, intermission texts, boss actions, episodes | 33 |
+| `DEHACKED` | Changes thing properties, weapons, frames and text strings (MBF21 adds flags and actions) | 3 |
+| `SWANTBLS` | Text source for `ANIMATED` and `SWITCHES`, compiled by SLADE (the game never reads it) | 21, 32 |
+| `MUSINFO` | Lets ports change the music during a map when the player enters an area | — |
+| `COMPLVL` | Tells dsda-doom and Woof! which compatibility level to use, e.g. `boom` or `mbf21` | 35 |
+
+ZDoom-family ports read `ZMAPINFO`, `DECORATE`, ZScript, `ANIMDEFS` and `TEXTURES` instead. They are out of scope here, but SLADE edits all of them, and **Convert to ANIMDEFS** and **Convert to TEXTURES** translate the Boom lumps if a project later moves to GZDoom.
+
+### ANIMATED and SWITCHES
+
+Boom reads animated textures and switches from two binary lumps (Chapter 3). You do not write them by hand: you write a text lump named `SWANTBLS`, and SLADE compiles it.
+
+```
+# Animations: speed in tics per frame, LAST name, FIRST name
+[FLATS]
+8   MYLAVA4  MYLAVA1
+[TEXTURES]
+8   MYFALL3  MYFALL1
+
+# Switches: game, OFF texture, ON texture
+# game 1 = every version of Doom, 2 = registered Doom 1 and Doom II, 3 = Doom II only
+[SWITCHES]
+3   SW1MYTEC SW2MYTEC
+```
+
+Select the `SWANTBLS` entry, right-click → **Compile to SWITCHES and ANIMATED**. SLADE writes both binary lumps into the archive. It also works the other way: select existing `ANIMATED` and `SWITCHES` lumps and **Convert to SWANTBLS** to get an editable text version.
+
+Rules:
+
+- An animation runs through every texture or flat **between** the first and the last, in definition order: `TEXTURE1` order for textures, entry order between the markers for flats. Keep the frames consecutive and in order.
+- Your `ANIMATED` replaces the built-in list, so it must also list the stock animations you still want. Chapter 32 gives the complete stock list.
+- Your `SWITCHES` replaces the built-in switch list too. Only add a `SWITCHES` lump when you add switches, and include the stock pairs: the easiest way is to take `SWITCHES` from a Boom-compatible texture pack or an existing Boom WAD, **Convert to SWANTBLS**, and add your pairs to it.
+
+### Sound effects
+
+Doom sounds are `DS` lumps in the Doom sound format (8-bit mono with a short header). Import a WAV, then right-click → **Audio → Convert WAV to Doom Sound**. Use 11025 Hz, mono, 8-bit for vanilla; Boom-family ports accept other rates. The name decides which sound it replaces (`DSPISTOL` is the pistol). A sound for a new thing also needs `DEHACKED` (or `SNDINFO` in ZDoom-family ports).
+
+### Music
+
+A map's music is a `D_` lump: by default `D_RUNNIN` for MAP01, `D_STALKS` for MAP02 and so on, or any name you assign with `UMAPINFO` (Chapter 33).
+
+- Doom's own music format is **MUS**. SLADE plays MUS and MIDI and can **Convert MUS to MIDI**.
+- dsda-doom, Woof!, PrBoom+ and GZDoom play **MIDI** lumps directly, and most of them OGG, MP3 and module formats too. For a Boom or MBF21 release, MIDI is the safe choice. For vanilla, convert MIDI to MUS with a separate tool.
+- Import the `.mid` file and rename the entry to `D_` plus up to six characters.
+
+Music in Doom releases is often by other people: credit the composer in the release text (Chapter 35).
+
+## Part VII, Chapter 22: What Ultimate Doom Builder is, and setting it up {#part-vii-chapter-22-what-ultimate-doom-builder-is-and-setting-it-up}
+
+**Ultimate Doom Builder** (UDB) is the most widely used Doom map editor. It descends from Doom Builder 2 and GZDoom Builder, is free and open source, and edits every map format of Chapter 1's table: Doom, Boom, MBF21, Hexen format and UDMF, for Doom, Heretic, Hexen and Strife. You draw the map top-down in 2D, check and texture it in a 3D view that looks like the game, and launch a source port to test it, all from one window.
+
+UDB is a Windows program. On Linux it runs natively through Mono (the project offers a Flatpak); the Mono interface does not always follow the desktop's font and scaling settings. Some features are only there in some formats: slopes, 3D floors and scripts need a ZDoom-family or UDMF configuration, and this book does not use them.
+
+### What UDB can do
+
+| Area | What you get |
+| --- | --- |
+| 2D editing | Vertices, Linedefs, Sectors and Things modes; drawing lines, rectangles, ellipses, curves and grids; automatic sector creation, splitting and merging; move, rotate, scale and flip of any selection; copy and paste between maps; prefabs |
+| 3D editing | Visual mode: walk the map, change textures, offsets, heights and light directly on the surfaces you see |
+| Properties | Dialogs for linedefs, sidedefs, sectors and things, with a browser for every action, effect, texture, flat and thing type the target port knows, including Boom generalized types |
+| Helpers | Make Door, gradients for light and heights, Stair Sector Builder, bridge mode, find and replace, tag tools, auto-align |
+| Checks | Map analysis (unclosed sectors, missing textures, stuck things, unknown actions …), Visplane Explorer, Sound Propagation mode, Tag Explorer, Blockmap and Reject viewers |
+| Testing | Builds nodes and starts your source port on the map, optionally from the spot you are looking at |
+
+### Game configurations
+
+UDB knows what a target port supports through a **game configuration**: the map format, the list of linedef actions and sector effects, thing types, flag names and the default textures. The ones you need for this book:
+
+| Configuration | Use it for |
+| --- | --- |
+| Doom: Doom 2 (Doom format) | Vanilla and limit-removing maps |
+| Boom: Doom 2 (Doom format) | Boom maps (complevel 9): generalized actions, scrollers, friction, deep water, transfers |
+| MBF21: Doom 2 (Doom format) | MBF21 maps (complevel 21) |
+| DSDADoom: Doom 2 (UDMF) | UDMF maps for dsda-doom |
+| GZDoom / UZDoom: Doom 2 (UDMF) | ZDoom-family maps with slopes, 3D floors, scripts |
+
+"Doom 2" in the name means MAPxx map names; there are "Doom (Doom format)" variants for ExMy. Pick the one that matches the port you target (Chapter 17); the configuration decides which actions UDB offers, so a Doom-format configuration simply has no Boom specials in its lists.
+
+### Setting up, once
+
+Open **Tools → Game Configurations** (F6). For the configuration you will use:
+
+1. **Resources** tab: add your IWAD (`DOOM2.WAD`). Resources listed here are loaded for every map in this configuration. Texture packs you use in every project can go here too.
+2. **Nodebuilder** tab: the node builders for saving and for testing. For Doom and Boom formats UDB defaults to ZenNode; ZDBSP and ELFBSP are also included. The defaults are fine; for very large maps pick a builder that writes extended nodes and a port that reads them.
+3. **Testing** tab: the **Application** (path to `dsda-doom`, `woof`, `gzdoom` …), the **Skill Level**, and the **Parameters**. Turn on **Customize parameters** to add `-complevel 9` for a Boom map or `-complevel 21` for MBF21. The parameters are a template: `%WP` is the IWAD path, `%AP` the extra resources, `%F` the map file, `%L1`/`%L2` the map numbers for `-warp`, `%S` the skill and `%NM` becomes `-nomonsters` when testing without monsters.
+4. **Textures** tab: texture sets, filters for the texture browser (for example "Doors", "Switches", or one set per texture pack).
+
+**Tools → Preferences** (F5) holds editor settings: colours, the 3D view's field of view and mouse speed, and under **Controls** every key binding. The keys in this book are UDB's defaults; change any of them there. Many mappers bind the 3D view's movement to W, A, S, D; the default is E, S, D, F.
+
+### Creating, opening and saving maps
+
+- **File → New Map** (Ctrl+N): pick the game configuration, the map name (`MAP01` …), and extra resources for this map only (your project's resource WAD with textures).
+- **File → Open Map** (Ctrl+O): open a WAD; UDB lists the maps in it and lets you choose the configuration and resources.
+- **File → Save Map** (Ctrl+S) writes the map into its WAD and builds nodes. **Save Map As** (Ctrl+Shift+S) writes a new WAD; **Save Map Into** (Ctrl+Shift+Alt+S) adds the map to an existing WAD without touching its other lumps, which is how you collect several maps in one file.
+- **Edit → Map Options** (F2): change the map name, the configuration and this map's resources later. A resource can be excluded from the test command line, for example a texture WAD you will merge into the release yourself.
+
+Resources are loaded in list order; later ones override earlier ones, exactly like PWADs on the command line. Put your texture WAD after the IWAD.
+
+### The window
+
+- **The map view**: the 2D drawing, or the 3D view in visual mode.
+- **The toolbar**: file buttons, the editing modes, view modes (wireframe, brightness, floor or ceiling textures), grid and snapping toggles, the test button with its skill selector, and buttons that belong to the current mode.
+- **The info panel** at the bottom: shows the highlighted vertex, line, sector or thing in detail (textures with previews, heights, tags, action). Toggle it with the backquote key (`` ` ``).
+- **The status bar**: hints for the current mode, the grid size, zoom and cursor position.
+- **Docker panels** at the side: Undo/Redo history, Tag Explorer, Comments and others, depending on the plugins.
+
+### Navigating in 2D
+
+| Action | Default key |
+| --- | --- |
+| Zoom | Mouse wheel |
+| Pan | Hold Space and move the mouse, or the arrow keys |
+| Centre the whole map | Home |
+| Grid smaller / larger | `[` / `]` |
+| Grid on or off | Alt+G |
+| Highlight on or off | H |
+| Show what a line triggers (event lines) | I |
+| Map Options / Game Configurations / Preferences | F2 / F6 / F5 |
+
+The grid size matters: textures and flats line up on 8, 16, 32 and 64 (Chapter 1). Draw rooms on 64 or 32, details on 8 or 16. Snapping to the grid is on by default; a toolbar button toggles it.
+
+## Part VII, Chapter 23: Drawing and editing in 2D {#part-vii-chapter-23-drawing-and-editing-in-2d}
+
+UDB has a mode for each record of Chapter 2. The mode decides what the mouse highlights and selects; most commands work on the selection, or on the highlighted element when nothing is selected.
+
+| Mode | Key | You work on |
+| --- | --- | --- |
+| Vertices | V | Points: move, merge, insert, delete |
+| Linedefs | L | Lines: flags, actions, textures, flipping, splitting |
+| Sectors | S | Areas: heights, flats, light, effects, tags; joining and merging |
+| Things | T | Player starts, monsters, items, decorations |
+| Visual mode | W | The 3D view (Chapter 25) |
+
+### Selecting
+
+- **Click** an element to toggle it in the selection; click several to select several. **C** clears the selection.
+- **Drag a rectangle** in an empty spot to select everything inside it.
+- **Drag a highlighted element** to move it, together with the rest of the selection.
+- **Right-click** an element to open its properties dialog (Chapter 24). With a selection, the dialog edits all selected elements at once; fields that differ stay empty and are left alone.
+- **Shift+1** / **Shift+2** in Linedefs mode select only one-sided / two-sided lines from the current selection.
+- **Groups**: Ctrl+1 … Ctrl+0 stores the selection as a group, 1 … 0 recalls it. Handy for a door and its switch, or all lights of a room.
+
+### Drawing
+
+Draw sectors as closed shapes; UDB creates the sectors, linedefs and sidedefs for you and splits the sectors you draw across.
+
+1. Start drawing with **Insert** (in Vertices, Linedefs or Sectors mode) or **Ctrl+D**.
+2. **Left-click** to place points. Each point snaps to the grid and to nearby vertices and lines.
+3. Close the shape by clicking the first point again: UDB finishes and makes a sector. Or **right-click** to finish an open line chain. **Backspace** removes the last point; **Esc** cancels.
+
+What happens to the new lines depends on where you draw:
+
+- A closed shape in the void becomes a **new sector** with default heights, flats and textures (set the defaults in the sector drawing options).
+- A closed shape inside an existing sector becomes a **sector inside that sector**: a pillar base, a light pool, a pool.
+- A line chain drawn from one wall of a sector to another **splits** the sector in two. That is how you divide a room into a step, a doorway or a window.
+- Lines drawn over existing vertices and lines **merge** with them (auto-merge), so the map stays connected.
+
+Shape tools for the same job:
+
+| Tool | Key | Notes |
+| --- | --- | --- |
+| Draw rectangle | Ctrl+Shift+D | Drag a rectangle; Shift+wheel adds subdivisions, Ctrl+wheel bevels the corners |
+| Draw ellipse | Shift+Alt+D | Shift+wheel sets the number of sides; good for round rooms and pillars |
+| Draw curve | Ctrl+Alt+D | Smooth curves from control points |
+| Draw grid | Toolbar, with the other drawing tools | A grid of sectors in one go: floor tiles, a chessboard, a field of pillars |
+
+### Changing geometry
+
+| Command | Key | What it does |
+| --- | --- | --- |
+| Edit selection | E | Move, rotate, scale and flip the selection with handles; also used to place pasted geometry |
+| Copy / cut / paste | Ctrl+C / Ctrl+X / Ctrl+V | Works within a map and between maps; pasted geometry is placed with the mouse |
+| Delete | Del | Removes the element; in Sectors mode it removes the sector and its lines |
+| Dissolve | Backspace | Removes a vertex or line but joins what was on both sides (removing a vertex in the middle of a wall makes one straight line of two) |
+| Insert vertex | Insert in Vertices mode | A vertex placed on a line splits the line |
+| Flip linedefs | F | Reverses the line direction and swaps its sides (Chapter 4) |
+| Flip sidedefs | Shift+F | Swaps front and back sides without moving the line |
+| Join sectors | J | The selected sectors become one sector; the lines between them stay |
+| Merge sectors | Shift+J | Like join, but the lines between them are removed |
+| Make sector | M | Click inside any closed area of lines to make it a sector, or repair its sidedefs |
+| Make door | Shift+D | Turns the selected sectors into doors (Chapter 28) |
+| Bridge mode | Ctrl+B | Builds a strip of sectors between two selected line chains: curved bridges and ramps |
+| Gradient brightness / floors / ceilings | G / Ctrl+G / Shift+G | Spreads light or heights evenly from the first to the last selected sector |
+| Copy / paste properties | Ctrl+Shift+C / Ctrl+Alt+V | Copies a sector's or line's settings to others; Ctrl+Shift+V asks which properties to paste |
+| Undo / redo | Ctrl+Z / Ctrl+Y | Unlimited history in the Undo panel |
+
+**Joining** is how you make one sector of separate pieces that move together, for example several pillars that lower at once. **Gradients** are the quick way to make smooth light falloff or a ramp of steps: select the sectors in order, set the first and last by hand, press G (or Ctrl+G for floors).
+
+**Prefabs** store a piece of map (a door with frames, a switch recess, a lift) in a file: select it and use **Prefabs → Create From Selection**, then insert it later with Ctrl+P (P repeats the last one).
+
+### Things mode
+
+- **Insert** places a thing at the mouse, of the type you placed last. Right-click opens the dialog to change its type, angle and flags (Chapter 24).
+- **Shift+L** points the highlighted thing towards the cursor; **Ctrl+Shift+A** aligns things to the nearest wall.
+- The **Things filter** on the toolbar shows only some things: by category (monsters, items), or by flags, such as only the things present on one skill. Use it to check what a player sees on each difficulty (Chapter 34).
+- Things snap to the grid like everything else. For decorations, a 16 or 8 grid is enough; turn snapping off for fine placement.
+
+### Find and replace
+
+**Find and replace** (F3) searches the map for a texture, flat, thing type, action, tag, sector effect or index, selects the results and can replace them. Use it to swap one texture for another across a whole map, to find every line with a given tag, or to find every thing of a type.
+
+## Part VII, Chapter 24: Properties, actions and tags {#part-vii-chapter-24-properties-actions-and-tags}
+
+Everything the theory half stores in records (Chapters 4 to 7) is set in four dialogs. Open them with a right-click on an element, or on a selection to edit all of it at once.
+
+### The linedef dialog
+
+- **Action**: the linedef special. Type the number, or click the button next to it to open the **action browser**. Its **Predefined Actions** tab lists every special of the configuration by category (Door, Floor, Lift, Stairs, Teleport, Exit, Scroll, Transfer …) with its trigger letters: **W** walk over, **S** switch, **G** gunfire, **D** door, **1** once only, **R** repeatable. A filter field finds actions by name. In a Boom or MBF21 configuration a second tab, **Generalized Actions**, builds a generalized number: pick the category (Floor, Ceiling, Door, Locked Door, Lift, Stairs, Crusher) and choose the trigger, speed, target, direction, model, change, crush, delay or lock from drop-downs. UDB composes the number (Chapter 10).
+- **Tag**: the tag the action works on. **New** picks an unused tag number; **Unused** shows the next free one. Give the sector the same tag in the sector dialog.
+- **Flags**: Impassable, Block Monsters, Double Sided (UDB sets it for you), Upper Unpegged, Lower Unpegged, "Shown as 1-sided on automap" (the secret flag), Block Sound, "Not shown on automap", "Initially shown on automap", and in Boom "Pass use action".
+- **Front side / Back side**: the upper, middle and lower textures with previews (click one to open the texture browser), the x and y offsets, and the sector index each side faces.
+
+### The sector dialog
+
+- **Floor height, Ceiling height**, and the resulting **Sector height**; a height offset field changes many sectors by the same amount.
+- **Floor and ceiling flats** with previews and the flat browser.
+- **Brightness** (light level).
+- **Special** (the sector effect): type the number or open the **effect browser**. In Boom and MBF21 configurations, its **Generalized Effects** tab combines the light effect with the damage (5, 10 or 20 per second), secret, friction and push/pull bits (Chapter 6).
+- **Tag**, with the same New / Unused buttons.
+
+### The thing dialog
+
+- **Thing type**: a browser grouped by category (Players, Monsters, Weapons, Ammunition, Health and armour, Powerups, Keys, Decoration, Obstacles, Light sources, Teleports) with a preview sprite.
+- **Angle**: a dial or a number; things face the arrow shown in the map view.
+- **Flags**: Easy, Medium, Hard (the skill bits of Chapter 7), Ambush players, Multiplayer only, and in Boom/MBF configurations the Boom and MBF flags (not in deathmatch, not in co-op, friendly).
+- **Position**: x and y; in formats with a height field, z too.
+
+New things get the default flags (all three skills) unless you change the defaults; a thing with no skill flags never appears.
+
+### Seeing what is connected
+
+- Hovering over a line with an action shows, with highlighting on (H), the sectors it acts on; hovering over a tagged sector shows the lines that act on it.
+- **Event lines** (I) draws arrows from each action line to its target sectors and teleport destinations, across the whole map.
+- The **Tag Explorer** panel lists every tag and action in the map; click an entry to jump to it. Use it to find a line whose tag no sector has, which does nothing.
+
+## Part VII, Chapter 25: Visual mode {#part-vii-chapter-25-visual-mode}
+
+Visual mode (W) shows the map in 3D, roughly as the game draws it, and lets you edit what you look at. It is where you do texturing, alignment, light and most height work. Press W again to go back to the 2D mode you came from.
+
+### Moving
+
+| Action | Default key |
+| --- | --- |
+| Look | Mouse |
+| Forward / back / left / right | E / D / S / F (rebind to W A S D in Preferences if you prefer) |
+| Faster | Hold Shift |
+| Walk with gravity or fly | G toggles gravity |
+| Start the 3D camera at a chosen spot | Ctrl+W in 2D mode places the visual-mode camera |
+| Show things | T |
+| Full brightness on or off | B |
+| Enhanced rendering effects | Tab |
+
+### Editing surfaces
+
+Point the crosshair at a wall part, floor or ceiling. What you aim at is highlighted, and the keys act on it (or on all selected surfaces).
+
+| Action | Default key |
+| --- | --- |
+| Select / add to selection | Left-click |
+| Properties of the line or sector | Right-click |
+| Choose a texture or flat from the browser | Ctrl+right-click |
+| Copy the texture | Ctrl+C |
+| Paste the texture | Middle-click |
+| Paste the texture over all connected surfaces with the same texture | Shift+middle-click |
+| Copy / paste texture offsets | Shift+C / Shift+V |
+| Reset offsets | Shift+R |
+| Move the texture by 1 / 8 / grid size | Arrow keys / Shift+arrows / Ctrl+arrows |
+| Auto-align along connected walls, x / y / both | A / Shift+A / Ctrl+A |
+| Toggle lower unpegged / upper unpegged | L / U |
+| Toggle the middle texture on a two-sided line | M |
+| Raise / lower the floor or ceiling by 8 | Mouse wheel |
+| … by 1 | Shift+wheel |
+| Raise / lower to the next neighbouring height | Page Up / Page Down |
+| Brighter / darker by 8 | Ctrl+wheel |
+| Copy / paste all properties | Ctrl+Shift+C / Ctrl+Alt+V |
+| Insert a thing where you aim | Insert |
+
+**Auto-align** is the most useful key in visual mode. Aim at a wall whose texture is right, press A: UDB walks along the connected walls with the same texture and sets each x offset so the pattern continues around corners (Chapter 5). Shift+A does the same for the y offset, which lines up horizontal stripes across walls of different heights.
+
+### A texturing routine
+
+1. In 2D, select a room's sectors and set floor and ceiling flats in the sector dialog.
+2. In visual mode, aim at one wall, Ctrl+right-click, pick the main wall texture. Then Shift+middle-click with that texture copied (Ctrl+C) on the other walls, or select them all and paste once.
+3. Press A on the first wall to align the run.
+4. Texture the details: step faces (lower textures), lintels (upper textures), door tracks, switch recesses. Use L and U so step faces and lintels continue the wall pattern (Chapter 5).
+5. Set light: Ctrl+wheel on floors under lamps, darker in corners.
+
+UDB draws a missing texture (a wall part the engine would show as a hall-of-mirrors smear) with a warning pattern in visual mode; fix every one you see.
+
+## Part VII, Chapter 26: Checking, exploring and testing {#part-vii-chapter-26-checking-exploring-and-testing}
+
+### Map analysis
+
+**Map analysis** (F4) runs a set of checks and lists the problems; click one to jump to it, many have a fix button. The checks include:
+
+| Check | Finds |
+| --- | --- |
+| Closed sectors | Sectors whose lines do not form closed loops: the most important check (Chapter 6) |
+| Line references, overlapping lines and vertices | Lines without front side, two-sided lines without back side or flag, lines on top of each other, vertices on top of vertices or lines |
+| Missing textures and flats | Wall parts the engine would draw as smears |
+| Unknown textures, flats, things and actions | Names the loaded resources do not have, numbers the configuration does not know |
+| Stuck things | Things inside walls or overlapping each other (Chapter 7) |
+| Short linedefs, stray vertices, off-grid vertices | Geometry clutter that causes rendering and collision bugs |
+| Missing activations, unused textures and things | Actions with no trigger, leftovers |
+| Map size | Maps too large for the engine's coordinate range |
+
+Run it before every test session and fix everything except warnings you understand.
+
+### Explorers
+
+- **Visplane Explorer** (Mode menu or toolbar) colours the map by how many visplanes, drawsegs and sprites the vanilla renderer needs at each spot (Chapter 8). Only relevant for vanilla and Chocolate Doom targets; red areas would crash or glitch there.
+- **Sound Propagation mode** shows how far a gunshot's sound travels from a sector, through open lines and block-sound lines (Chapter 9). Use it to check that a monster closet stays asleep, or that a whole wing wakes as intended.
+- **Tag Explorer** (docker panel) lists all tags and actions (Chapter 24).
+- **Blockmap and Reject explorers** show the derived lumps of Chapter 8, mainly for curiosity and debugging.
+
+### Testing
+
+- **Test map** (F9) saves a temporary copy, builds nodes and starts the port from the Testing tab with the toolbar's skill.
+- **Test from current position** (Ctrl+F9) starts the player where the 3D camera or the mouse is: test a new room without walking to it.
+- The toolbar's **test with monsters** toggle adds `-nomonsters` when off: use it to check architecture and routes.
+- Test in the port and complevel you target (Chapter 17). The Testing parameters decide that; check them once per project.
+
+### Saving and versions
+
+UDB writes the map lumps, builds nodes and leaves other lumps in the WAD alone. Keep the map WAD and the resource WAD separate while working (Chapter 35 merges them). UDB makes backup copies when saving (see Preferences), but keep your own versions too: a dated copy per day, or the WAD under version control.
+
+## Part VIII, Chapter 27: A first map from start to finish {#part-viii-chapter-27-a-first-map-from-start-to-finish}
+
+This chapter builds a small complete map in UDB: two rooms, a corridor, a door, monsters, items and an exit. The recipes in the following chapters add one feature at a time to a map like this. Texture names are from `DOOM2.WAD`.
+
+### 1. A new map
+
+1. **File → New Map**. Configuration **Boom: Doom 2 (Doom format)**, level name `MAP01`. Check that the Resources list contains your IWAD (it comes from the game configuration, Chapter 22).
+2. In the sector drawing options (sector defaults), set floor 0, ceiling 128, floor flat `FLOOR4_8`, ceiling flat `CEIL3_5`, light 160, wall texture `STARTAN3`. Every sector you draw now starts with these.
+3. Set the grid to 64 with `[` and `]`.
+
+### 2. The first room
+
+1. Press S for Sectors mode, then Ctrl+Shift+D (draw rectangle). Drag a rectangle 512 × 512.
+2. Right-click it: the sector dialog shows floor 0, ceiling 128. Raise the ceiling to 192 for a bigger feel; set light 176.
+3. Press W to look at it in 3D, then W again to return.
+
+### 3. A corridor and a second room
+
+1. Draw a second rectangle 512 × 384 a short distance east of the first, leaving a gap of 256.
+2. Draw the corridor: a rectangle 128 wide from the first room's east wall to the second room's west wall, overlapping both walls by a grid step. UDB splits the walls where the corridor meets them and merges the new lines with them: the walls there become two-sided lines between the rooms and the corridor.
+3. Right-click the corridor: ceiling 128. The rooms are taller, so their sides of those openings now show an upper texture strip above the corridor; set it to `STARTAN3` in visual mode if UDB has not.
+
+### 4. A door in the corridor
+
+1. Grid 16. In Sectors mode draw a line across the corridor 16 units from the second room's wall and another one at the wall itself: draw from one side wall of the corridor to the other with Insert, click, click, right-click. Each line splits the corridor. The 16-deep piece is the door.
+2. Select the door sector and press **Shift+D** (Make Door). Choose the door texture (`BIGDOOR2`), track texture (`DOORTRAK`) and ceiling flat; keep **apply action specials**. UDB lowers the ceiling onto the floor, puts the door texture on the faces, the track texture on the sides with lower unpegged, and special 1 (DR) on the faces. Chapter 28 explains each part.
+
+### 5. Player start, monsters, items
+
+1. Press T for Things mode. In the first room, press Insert, right-click the new thing, choose **Players → Player 1 start**, angle 0 (east).
+2. Add monsters in the second room: two **Imps** and three **Zombiemen**. Keep them out of the start's line of sight (Chapter 18). Give one imp only the **Hard** flag and one zombieman only **Medium** and **Hard** for skill variety.
+3. Add a **Shotgun** and a **Box of shells** in the first room, a **Stimpack** in the corridor.
+
+### 6. An exit
+
+1. In the second room's far wall, draw a recess: a sector 64 wide and 16 deep set into the wall (draw it as a rectangle outside the wall that overlaps the wall line, so it joins the room). Ceiling 72.
+2. In visual mode, put `SW1EXIT` on the recess's back wall (a one-sided line: middle texture) and align it so the switch fills the recess.
+3. In 2D, right-click that back line: action **11 Exit Level** (S1).
+4. Mark it: a brighter light in the recess (Ctrl+wheel on its floor in visual mode) and a distinct texture around it. The `EXITSIGN` texture is 64 × 16: it fits as the upper texture of a lintel exactly 16 tall, for example over a doorway into a small exit room.
+
+### 7. Check and test
+
+1. **F4**, run map analysis. Fix unclosed sectors, missing textures and stuck things.
+2. **F9** to play it. Walk through, open the door, fight, press the exit.
+3. Save with Ctrl+S as `mymap.wad`.
+
+That is a complete, playable map. Everything else is more of these steps: sectors with heights, textures, actions with tags, and things.
+
+## Part VIII, Chapter 28: Doors, keys and switches {#part-viii-chapter-28-doors-keys-and-switches}
+
+### A door by hand
+
+Make Door does the work, but you should know what it sets (Chapter 11):
+
+1. **Slab**: a sector 8–16 deep across the passage. Ceiling = floor.
+2. **Faces**: the two lines between the slab and the passage. Special **1** (DR, open-wait-close), tag 0, back side on the slab. If a face points the wrong way (front side on the slab), select it and press F to flip it. Upper texture on the passage side: the door graphic, `BIGDOOR2` (128 wide), `DOOR3` (64 wide). No middle texture.
+3. **Tracks**: the slab's side walls, one-sided. Texture `DOORTRAK`, **lower unpegged** so it does not move with the door.
+4. **Ceiling flat** of the slab: what you see on the underside when it is open (`FLAT20` or `CEIL5_2`).
+5. **Frames** (optional): a sector 8–16 deep each side, with ceiling at the door's open height (for example 112 for a 128 wide `BIGDOOR`), so the door opens to 108 and the lintel shows above. Give their ceiling a light or metal flat.
+
+To align the door texture, in visual mode aim at a face and press Shift+R (reset offsets); for a 64-wide door in a 64 opening that is all. For a 96-wide opening with a 128 texture, set the x offset to 16 to centre it.
+
+### A door that stays open, a fast door
+
+- Special **31** (D1): opens and stays.
+- **117** / **118**: the blazing (fast) versions of 1 and 31. Good for doors in combat areas.
+
+### Key doors
+
+1. Build a door as above.
+2. Set the faces to **26** (blue), **27** (yellow) or **28** (red) for open-wait-close, or **32** / **34** / **33** to stay open.
+3. Mark it: give the frame's side walls (or the track walls) `DOORBLU`, `DOORYEL` or `DOORRED`, the 8-wide coloured strips, with lower unpegged. For a door 16 deep with no frames, put the strips on the slab's track walls instead of `DOORTRAK`.
+4. Place the key: Things mode, **Keys → Blue keycard** (5) or **Blue skull key** (40). Either one opens all blue doors.
+5. Show the door before the key (Chapter 18).
+
+A Boom alternative: **Generalized Actions → Locked Door**: choose the trigger, speed, kind, which key ("any", "all three", a specific colour, card or skull or either).
+
+### A switch that opens a door elsewhere
+
+1. Build the door slab; it needs no faces with specials (or give them 1 as well, so it can be opened by hand later).
+2. Select the slab sector, open its dialog, **Tag → New**. Note the number, say 3.
+3. Build a switch recess near where the player will be: a sector 64 wide, 8–16 deep, ceiling 128 above its floor (switch textures are 64 × 128 with the button in the lower half), set into a wall.
+4. On the recess's back wall (one-sided) put `SW1BRCOM` or another switch texture as the middle texture.
+5. Right-click that back line: action **103** (S1 Open Door, stays open), tag 3.
+6. Make the result visible: place the switch where the door is in view, or put a window between them (Chapter 14).
+
+With highlighting on, hovering over the switch line now highlights the door; I shows the event line.
+
+### A switch that does something else
+
+The same three steps work for any tagged action: tag the target sector, put the action on the switch line with the same tag.
+
+| You want | Action on the switch |
+| --- | --- |
+| Lower a pillar or wall into the floor | 23 (S1 Floor lower to lowest) or 102 (to highest neighbour) |
+| Raise a bridge | 18 (S1 Floor raise to next higher) |
+| Lights on | 138 (SR Light to 255) or 13 (W1) for a walk line |
+| Start a lift | 62 (SR) |
+| Exit | 11 (S1) |
+| Repeatable versions | Pick the SR variant in the action browser |
+
+### A secret door
+
+1. Build a door in a wall the player sees as plain wall. Give the face's upper texture the **wall's own texture**, not a door texture.
+2. Align it exactly with the wall around it: in visual mode, Shift+C on the wall next to it (copy offsets) and Shift+V on the face, or use A to auto-align the run. Without alignment the door shows as a seam.
+3. Set the faces' flag **"Shown as 1-sided on automap"** so the automap shows a wall, and use special **31** (D1, stays open) so the player does not get shut in.
+4. Give the tracks a texture that fits the inside, lower unpegged.
+5. Leave a fair hint: a slightly different light in the doorway sector, a crack, a texture that differs in one tile.
+6. Put the secret sector (Chapter 30) behind it.
+
+### A one-way door
+
+Give only the face on the side it should open from a special; leave the other face at action 0. Check the map for soft-locks: the player must never need to go back through it.
+
+### A shootable door or switch
+
+Special **46** (GR, open door, stays) on a wall or target the player shoots, tag = door sector. Use a texture that looks like a target, for example a switch texture or a skull. Only hitscan weapons (pistol, shotgun, chaingun) trigger it. Boom adds gun-triggered generalized actions of any kind.
+
+## Part VIII, Chapter 29: Lifts, stairs, bridges and crushers {#part-viii-chapter-29-lifts-stairs-bridges-and-crushers}
+
+### A lift
+
+```
+        lower room (floor 0)      | lift (floor 128) | upper ledge (floor 128)
+                                  |   tag 4          |
+   SR 62 on the lift's face ----> |                  | <---- WR 88 on this edge
+```
+
+1. Draw the platform sector against the upper ledge, 64 × 64 or larger. Its floor = the upper floor (128).
+2. Tag it (New → 4).
+3. The line between the platform and the **lower room** (the face the player sees from below): action **62** (SR Lift), tag 4. The player presses the lift's face to call it down. Its lower texture is the lift's side: `PLAT1` or `SUPPORT2`, with **lower unpegged off** so the pattern rides with the platform.
+4. The line between the platform and the **upper ledge**: action **88** (WR Lift, monsters can use it), tag 4. Stepping onto the lift from the top lowers it.
+5. Optionally, a switch beside the lift at the bottom with 62 and tag 4.
+6. Mark it: a different floor flat (`STEP2`, a metal plate), a light strip.
+
+The lift lowers to the **lowest neighbouring floor**. Every sector that touches the platform counts: keep pits and deeper pools away from it, or put a small border sector between them.
+
+### Static stairs, quickly
+
+1. Draw the staircase area as one rectangle with Ctrl+Shift+D. Before releasing, Shift+wheel to subdivide it into as many sectors as steps (each at least 24 deep).
+2. Select the steps **in order** from bottom to top. Set the first step's floor to 16 and the last to the top height in their dialogs.
+3. **Ctrl+G** (floor gradient) spreads the heights evenly between them. Check that each step is 24 or less.
+4. In visual mode, texture the step faces (lower textures) with `STEP1`–`STEP6`, or the wall texture with lower unpegged. G for light, for example darker at the bottom.
+
+The **Stair Sector Builder** (Mode menu and toolbar) does the same in one dialog, including curved stairs along a line path: select the lines or sectors, start it, set the number of steps, the step height, and textures.
+
+### Stairs that build themselves
+
+1. Draw the steps as a row of sectors at floor level, all with the **same floor flat** (for example `FLAT20`), different from the room's flat around them.
+2. Make sure each line between two steps has its **front side on the lower (earlier) step**: in Linedefs mode, check the tick marks and flip with F.
+3. Tag only the first step.
+4. Put action **7** (S1, step 8) or **127** (S1, turbo, step 16) on a switch, or **8**/**100** on a walk line, with that tag.
+5. Texture the step faces in advance: the lines between steps will show lower textures once they rise.
+
+For a staircase that **sinks** into the floor, use **Generalized Actions → Stairs** with direction down.
+
+### A rising bridge
+
+1. Over a pit (floor −128, with lava or slime), draw the bridge as a row of segments across from bank to bank. Floors at −128.
+2. Each segment must touch a sector at the target height: split the bridge lengthwise so the side segments touch the banks, or put a thin "post" sector at bank height on the side of each segment.
+3. Tag all segments the same. Switch with **18** (S1 Floor raise to next higher floor), or a W1 line with **119**.
+4. When the switch is used, every segment rises to its next higher neighbour: the bank.
+
+If one segment stays down, it has no neighbour at bank height (Chapter 12).
+
+### A sinking floor trap
+
+1. A sector in the room (or the whole room floor) tagged.
+2. A W1 line around it, or at the room's entrance, with **38** (Floor lower to lowest neighbour).
+3. Below the room, a lower area with monsters and a way back up (a lift, stairs). The floor sinks to the lowest neighbouring floor, so the lower area must touch the sinking sector.
+
+### A crusher
+
+1. Draw the crusher's sector in a corridor, ceiling at the top of the stroke.
+2. Tag it. A W1 line before it with **6** (fast) or **25** (slow); **73**/**77** for WR versions.
+3. Give its side walls a texture that reads as machinery and set them **upper unpegged** so they stay fixed.
+4. For a row of crushers out of step, give each a different resting ceiling height.
+5. Optionally a stop line with **57** (W1) behind it.
+
+Crushers do not stop for the player; make the rhythm readable so a careful player can pass.
+
+## Part VIII, Chapter 30: Hurt floors, secrets, teleporters, traps and exits {#part-viii-chapter-30-hurt-floors-secrets-teleporters-traps-and-exits}
+
+### A hurt floor: nukage, slime, lava
+
+1. Draw the pool as a sector inside the room. Floor 8 to 16 lower than the room, so the edge is visible and the player can step out (never more than 24 lower if they must climb out).
+2. Floor flat: `NUKAGE1` (green), `FWATER1` (water, no damage needed), `SLIME01` (brown), `LAVA1`, `BLOOD1`. The engine animates them.
+3. **Special**: 7 (5 damage), 5 (10 damage) or 16 (20 damage); 4 adds a blink to 20 damage.
+4. Light: a liquid looks better bright. Use 192 or more, or the Boom light transfer of Chapter 14 to light only the floor.
+5. Place a **Radiation shielding suit** (2025) before a long walk through a damaging area.
+
+In a Boom configuration, the **Generalized Effects** tab combines damage with a light effect (a flickering lava pool, glow special 8 plus 20 damage) and with the secret bit.
+
+Rules for fair hurt floors:
+
+- Lava and 20-damage floors are deadly in seconds: keep crossings short, or give a suit.
+- A pit with a damaging floor must have a way out: a lift, stairs, a teleporter. Otherwise it is a death trap; that is acceptable only if the player sees it coming.
+- Monsters are never hurt by floors, so they happily stand in lava.
+
+### A secret
+
+1. Choose a sector the player will walk into: the floor of a hidden room, the top of a ledge, the inside of a secret closet.
+2. **Special 9** (Secret). In Boom, the Generalized Effects secret bit combines it with light or damage.
+3. Make the way in: a secret door (Chapter 28), a jump, a lift with a hidden trigger, a switch somewhere visible.
+4. Put a reward in it: armour, a soul sphere, a better weapon early, a backpack.
+
+Check the secret count: the end-of-level screen shows the secrets found, and ports such as dsda-doom and Woof! show the count on the automap and announce a secret when you find it.
+
+### A teleporter
+
+1. **Pad**: a small sector (64 × 64) with flat `GATE1`–`GATE4`, light 192 or more, inside the room.
+2. **Lines**: all four pad lines get **97** (WR Teleport), with their **front sides facing outward**, away from the pad. A player stepping onto the pad crosses from the front side and teleports. Check the ticks in Linedefs mode; flip with F where needed.
+3. **Tag**: New → 5 on all four lines.
+4. **Destination**: another sector, tagged 5 (it can be a pad with `GATE` flat too, without lines, so the player does not teleport straight back). Put a **Teleport destination** thing (14) in it, facing the way the player should look.
+5. Keep the destination clear: anything standing on it is telefragged.
+
+For a **one-time** teleport use 39 (W1). For teleporting **monsters only** (from a sealed pen into an arena), put **125**/**126** on lines the monsters cross, for example lines around the pen's floor, and a destination in the arena. Boom's **silent teleporters** (207/208, line-to-line 243/244) move the player without flash or sound and keep the view angle: useful for invisible loops and for moving between identical-looking areas.
+
+### A monster closet
+
+1. Build a small room behind a wall, out of view, with monsters in it.
+2. Between the closet and the room, build a door slab (Chapter 28), with the face on the room's side textured like the wall. Tag it (say 8). No specials on its faces.
+3. Put a **W1** line with **2** (Open door, stays) and tag 8 where the player commits: across the doorway of the room, around the key's pedestal, at the top of a lift.
+4. Leave the closet monsters without the ambush flag: once the door opens they hear the next shot and come out.
+
+Variants: a wall that sinks (a sector with its floor raised to its ceiling, W1 **38** lowers it), monsters teleported into the room from a sealed pen (W1 lines in the pen with 126, opened by lowering a wall), and the lights going out (W1 **35** sets the tagged sectors' light to 35; W1 **104** to the darkest neighbour).
+
+### An ambush on a key
+
+1. The key on a small raised pedestal sector.
+2. Four W1 lines around it, each with the closet action (2, 38 …) and the closet tag. Whatever side the player walks in from, the trap fires.
+3. Give the player room to fight and a way out: the closets should open behind or beside the player, not block the only exit.
+
+### Exits
+
+| You want | Build |
+| --- | --- |
+| Exit switch | A recess with an exit switch texture, back line special **11** (S1) |
+| Exit by walking | A W1 line with **52** across a doorway or around a pad |
+| Secret exit | **51** (S1) or **124** (W1) |
+| Exit by shooting | Boom **197** (G1) |
+
+Doom II rules: MAP15's secret exit goes to MAP31, MAP31's to MAP32, both back to MAP16; MAP30's exit ends the game. UMAPINFO changes all of this (Chapter 33). Mark exits: `EXITSIGN` over the door, a distinctive room.
+
+## Part VIII, Chapter 31: Boom features step by step {#part-viii-chapter-31-boom-features-step-by-step}
+
+All recipes here need the **Boom** (or MBF21) game configuration in UDB and a Boom-family port at complevel 9 or higher for testing.
+
+### Control sectors
+
+Most Boom effects are set up by a line that is never seen: it sits in a **control sector**, a small sealed sector outside the playable map. Draw a rectangle in empty space (64 × 128 or so). Its lines are one-sided walls facing inward; the effect lines are some of them.
+
+Two facts you will use again and again:
+
+- **Length and direction of the line** carry the speed and direction of scrollers, conveyors, wind and currents. The direction is from the line's first vertex to its second. A rectangle's opposite walls run in opposite directions, so if the effect goes the wrong way, use the opposite wall of the control sector. Do not flip a one-sided line: its front would face the void.
+- **The control sector's own floor, ceiling and light** carry the values for deep water, light transfers and similar effects.
+
+Use one control sector per effect and give each effect a new tag.
+
+### A conveyor belt or a river with a current
+
+1. Draw the belt as a sector (or several), tag it (say 20). Floor flat with a pattern so the motion shows.
+2. Control sector: a rectangle whose long wall points the way the belt should run. Make the wall 32 long for about 1 unit per tic, 64 for 2 … (Chapter 15). For a long wall, put a vertex on it to cut the effect line to the length you want.
+3. That control line: action **253** (Scroll floor and carry things), tag 20.
+
+Use **252** to carry without scrolling the flat, **251** to scroll the flat without carrying (a lava river that only looks like it flows), **250** for ceilings.
+
+### A waterfall
+
+1. A wall with a waterfall texture: Doom II's `BFALL1` (blood) and `SFALL1` (slime) are already animated; for water, use a custom texture with vertical streaks (Chapter 32).
+2. On that wall's line: action **255** (Scroll by offsets). The sidedef's offsets become the speed per tic: y offset −2 scrolls the texture down at 2 units per tic.
+3. Put a pool with `FWATER1` at its foot and a little light.
+
+For a horizontal scroll (a monitor text, a moving belt seen from the side) use **48** (left) or **85** (right), or 255 with an x offset.
+
+### Ice and mud
+
+1. The floor sector, tagged (say 21). In the sector dialog's **Generalized Effects**, tick **friction** (bit 256), combined with any light effect you want.
+2. Control line: action **223** (Friction), tag 21. **Length** sets the friction: longer than 100 makes ice (try 160), shorter than 100 makes mud (try 48).
+3. Ice flat (`FLAT10` looks pale enough, or a custom ice flat) and a little more light.
+
+### Wind and currents
+
+1. Tag the area (say 22), tick the **push/pull** bit (512) in its generalized effect.
+2. Control line **224** (wind, pushes everything) or **225** (current, only things on the floor), tag 22, pointing the way it should push. Length sets the strength.
+
+For a **whirlpool** or a **vent**, put a **Point puller** (5002) or **Point pusher** (5001) thing in the tagged area and a control line **226** with the tag; its length sets the strength.
+
+### Deep water
+
+1. **The pool sector**: its real floor deep below the surface, for example −128, ceiling as the room. Floor flat: the water surface (`FWATER1`). Tag it (say 23). Make sure the player can climb out of it at the real floor level (steps of 24 or a lift): they walk on the bottom.
+2. **The control sector**: floor height = the water surface (0), ceiling = the room's ceiling. Its floor and ceiling flats are what the player sees of the surface from below.
+3. **The control line**: action **242**, tag 23. Its texture slots name colormaps: put `WATERMAP` (a tinted colormap made in SLADE, Chapter 20) in the **lower** slot for the underwater view. Leave the middle and upper slots at `-` for a normal view above water.
+4. UDB does not know colormap names and reports them as unknown textures in map analysis. That warning is expected on 242 lines.
+
+The same line with only a colormap in the **middle** slot and a control floor below the real floor tints a whole area without water: fog, red light, a haze.
+
+### A second sky
+
+1. Make or pick the sky texture (Chapter 32).
+2. Control line: action **271** (Transfer sky), its **upper texture** = the sky texture name, tag 24.
+3. Every sky sector (ceiling `F_SKY1`) that should show this sky gets tag 24. Untagged sky sectors keep the map's default sky.
+
+272 does the same, mirrored.
+
+### Glass and force fields
+
+1. A line between two sectors with a middle texture (a fence, a custom glass texture, `MIDSPACE` style grids).
+2. Action **260** (Translucent), tag 0: this line's middle texture becomes 50 % see-through. With a tag, every line with that tag becomes translucent.
+3. Make the line **impassable**. Remember that shots pass through (Chapter 14).
+
+### Light only on the floor (or ceiling)
+
+1. A glowing pool under a dark ceiling: tag the pool (25).
+2. Control sector with the light level the floor should have (for example 224).
+3. Control line **213** (floor light) with tag 25. **261** does the same for the ceiling.
+
+### An elevator
+
+1. The elevator car: a sector with floor and ceiling both moving. Floor at the lower stop, ceiling 128 above.
+2. Every stop is a sector **next to** the car with its floor at a stop height (the landings).
+3. Inside the car: a switch with **230** (SR, elevator up to next higher floor) and one with **234** (SR, down to next lower floor), tag = the car.
+4. On each landing, a call switch **238** (SR, to the floor of the switch's own sector), tag = the car.
+
+### Generalized actions in practice
+
+Any combination the fixed list lacks is one dialog away: right-click the line, open the action browser, **Generalized Actions**.
+
+| Example | Category and options |
+| --- | --- |
+| A door that opens fast, waits 9 s, closes, monsters may use it | Door: trigger DR or SR, speed fast, kind open-wait-close, delay 9 s, monsters yes |
+| A door that needs all three keys | Locked Door: lock "all 3 keys" |
+| A floor that sinks and turns into the lava next to it | Floor: direction down, target lowest neighbour floor, change "copy texture and special", model numeric (the neighbour it moves to) |
+| A silent slow crusher | Crusher: speed slow, silent yes |
+| A stair that sinks into the floor | Stairs: direction down, step size 8 or 16 |
+
+The resulting number appears in the action field; the comment in UDB's info panel describes it in words.
+
+## Part VIII, Chapter 32: Custom textures, flats, skies and animations {#part-viii-chapter-32-custom-textures-flats-skies-and-animations}
+
+This chapter goes from an image file to a texture in the map. You keep a **resource WAD** (say `myres.wad`) next to the map WAD, edit it in SLADE and load it in UDB as a resource.
+
+### The project setup
+
+1. SLADE: **File → New Archive → WAD**, save it as `myres.wad`.
+2. Add empty marker entries: `P_START`, `P_END`, `FF_START`, `FF_END` (and later `C_START`, `C_END` if you need colormaps).
+3. **Archive → Texture Editor**, **Import from Base Resource Archive** (Chapter 20). Save.
+4. UDB: **Edit → Map Options** (F2), add `myres.wad` to the resources below the IWAD. UDB reloads; your textures appear in the browser.
+
+After each change in SLADE, save there and press **F8** in UDB (Reload resources) to see it.
+
+### A wall texture from a picture
+
+1. SLADE: import `brickwall.png` (128 × 128) between `P_START` and `P_END`, rename it to `MYBRICK1`, **Convert to… → Doom Gfx**.
+2. Right-click → **Add to TEXTUREx**. A texture `MYBRICK1`, 128 × 128, is created.
+3. Save; F8 in UDB; apply `MYBRICK1` in visual mode.
+
+### A variant without new art
+
+1. In SLADE's Texture Editor, select `MYBRICK1`, copy and paste it, rename the copy `MYBRICK2`.
+2. Add a second patch on top: an IWAD patch (a pipe, a light, a crack) at the position you want.
+3. Or make a coloured variant of the patch first: duplicate the patch entry, **Colour Remap** a range of browns to reds, add it to `PNAMES` and use it in the new texture.
+
+### A flat
+
+1. Import a 64 × 64 PNG between `FF_START` and `FF_END`, name it `MYFLOOR1`, **Convert to… → Doom Flat**.
+2. Save, F8, apply it to a floor in visual mode.
+
+### A switch texture
+
+1. Make two textures of the same size: `SW1MYSW` (off) and `SW2MYSW` (on). The SW1/SW2 prefix is only convention; the `SWITCHES` lump defines the pair.
+2. Add a `SWITCHES` lump that lists all stock pairs and your new one (Chapter 21): take `SWITCHES` from a Boom-compatible resource, **Convert to SWANTBLS**, add `3 SW1MYSW SW2MYSW` under `[SWITCHES]`, **Compile to SWITCHES and ANIMATED**.
+3. Use `SW1MYSW` on a switch line. In the game it flips when used.
+
+### An animated texture or flat
+
+1. Make the frames as consecutive textures (`MYFALL1` … `MYFALL4`, defined in that order in `TEXTURE1`) or as consecutive flats between the markers (`MYLAVA1` … `MYLAVA4`, in that entry order).
+2. Write `SWANTBLS` with all the stock animations plus yours, and compile it. The stock list for Doom II, as in the engine:
+
+```
+[FLATS]
+8 NUKAGE3  NUKAGE1
+8 FWATER4  FWATER1
+8 SWATER4  SWATER1
+8 LAVA4    LAVA1
+8 BLOOD3   BLOOD1
+8 RROCK08  RROCK05
+8 SLIME04  SLIME01
+8 SLIME08  SLIME05
+8 SLIME12  SLIME09
+8 MYLAVA4  MYLAVA1
+[TEXTURES]
+8 BLODGR4  BLODGR1
+8 SLADRIP3 SLADRIP1
+8 BLODRIP4 BLODRIP1
+8 FIREWALL FIREWALA
+8 GSTFONT3 GSTFONT1
+8 FIRELAVA FIRELAV3
+8 FIREMAG3 FIREMAG1
+8 FIREBLU2 FIREBLU1
+8 ROCKRED3 ROCKRED1
+8 BFALL4   BFALL1
+8 SFALL4   SFALL1
+8 WFALL4   WFALL1
+8 DBRAIN4  DBRAIN1
+8 MYFALL4  MYFALL1
+```
+
+Entries whose textures do not exist (such as `SWATER` in Doom II) are skipped by the engine. The speed is in tics per frame: 8 is the stock speed, smaller is faster.
+
+3. Apply the **first** frame in the map; the engine cycles the rest.
+
+### A custom sky
+
+1. Paint a sky 256 wide and 128 tall (Doom II's size). It repeats four times around the horizon, so its left and right edges must match. Taller skies are drawn by modern ports.
+2. Import it as a patch, convert to Doom Gfx, and either make a texture named `SKY1` (replacing the default sky of MAP01–11; `SKY2` and `SKY3` cover the other Doom II episodes) or give it its own name, such as `MYSKY`.
+3. With its own name, assign it per map with `skytexture = "MYSKY"` in UMAPINFO (Chapter 33), or to some areas only with a 271 sky transfer (Chapter 31).
+
+### Using a texture pack
+
+Packs such as OTEX or the Community Chest textures ship as WADs with their own `TEXTURE1`, `PNAMES`, `ANIMATED` and `SWITCHES`. Load the pack as a resource in UDB and map with it. At release time, either ship the pack alongside (if its licence allows and players should load it), or copy only the textures you used into your WAD (Chapter 35).
+
+## Part VIII, Chapter 33: Level info and music {#part-viii-chapter-33-level-info-and-music}
+
+### UMAPINFO
+
+A `UMAPINFO` lump in your WAD sets per-map information for all ports that support it (dsda-doom, Woof!, PrBoom+, Eternity, GZDoom and others). Create it in SLADE (**New Entry**, name `UMAPINFO`) and write one block per map:
+
+```
+MAP MAP01
+{
+  levelname = "The Intake"
+  label = "MAP01"
+  author = "Your Name"
+  music = "D_MYSONG"
+  skytexture = "MYSKY"
+  next = "MAP02"
+  partime = 180
+}
+
+MAP MAP15
+{
+  levelname = "Night Game"
+  nextsecret = "MAP31"
+}
+
+MAP MAP07
+{
+  levelname = "The Pit"
+  bossaction = Fatso, 23, 666
+  bossaction = Arachnotron, 30, 667
+}
+
+MAP MAP30
+{
+  levelname = "The End"
+  intertext = "You did it.", "The last gate is closed."
+  interbackdrop = "FLOOR7_2"
+  endgame = true
+}
+```
+
+| Key | What it sets |
+| --- | --- |
+| `levelname` | The name on the automap and the intermission screen |
+| `label` | The prefix before the name on the automap (`MAP01`); `label = clear` removes it |
+| `author` | The author, shown by ports that display it |
+| `music` | The music lump (`D_…`) for this map |
+| `skytexture` | The sky texture for this map |
+| `next`, `nextsecret` | The map after the normal and the secret exit |
+| `partime` | Par time in seconds |
+| `levelpic`, `enterpic`, `exitpic` | Graphics for the name and the intermission background |
+| `intertext`, `intertextsecret` | Text screen after this map (normal / secret exit), one string per line; `intertext = clear` removes a default text |
+| `interbackdrop`, `intermusic` | Flat or graphic and music behind that text |
+| `endgame`, `endpic`, `endbunny`, `endcast` | End the game after this map, with a picture, the bunny scroller or the cast call |
+| `nointermission` | Skip the tally screen after this map |
+| `episode` | Adds an entry to the episode menu (start map, name, key) |
+| `bossaction` | When all monsters of a type die, run a linedef action on a tag: `bossaction = Cyberdemon, 23, 10`. `bossaction = clear` removes the default MAP07 rules |
+
+The monster names in `bossaction` are the ZDoom class names (`Fatso`, `Arachnotron`, `Cyberdemon`, `SpiderMastermind`, `BaronOfHell` …). The action is any linedef special number, the tag any sector tag. This is how you make a door open when the boss dies on any map.
+
+Test UMAPINFO changes with Run Archive in SLADE or with UDB's test (the map WAD and resource WAD are loaded together). A typo in UMAPINFO is usually reported in the port's console or log.
+
+### Without UMAPINFO
+
+For vanilla and Chocolate Doom, the map name comes from the intermission graphics `CWILV00`… (Doom II) and the automap text built into the executable; DEHACKED can change the automap names. Next maps, secret exits and bosses follow the fixed Doom II rules (Chapter 16).
+
+### Music for a map
+
+1. A MIDI file, imported in SLADE and named `D_MYSONG` (Chapter 21).
+2. In `UMAPINFO`, `music = "D_MYSONG"` in the map's block.
+3. Or, without UMAPINFO, name it after the stock lump of that map (`D_RUNNIN` for MAP01) to replace it.
+
+Set `intermusic` for the text screens and replace `D_DM2TTL` (title), `D_DM2INT` (intermission) and `D_READ_M` (text screen) for a complete soundtrack.
+
+## Part IX, Chapter 34: Balancing ammo, health and armour {#part-ix-chapter-34-balancing-ammo-health-and-armour}
+
+A map is balanced when a player of the intended skill can finish it from a **pistol start** (100 health, no armour, a pistol with 50 bullets) without running dry, while still feeling the pressure. You get there with a little arithmetic, then playtesting.
+
+### The numbers
+
+**Ammo per pickup** (skills 2–4; on skill 1, I'm Too Young To Die, and skill 5, Nightmare, every ammo pickup gives double):
+
+| Pickup | Type | Amount |
+| --- | --- | --- |
+| Clip | 2007 | 10 bullets (5 when dropped by a zombieman) |
+| Box of bullets | 2048 | 50 bullets |
+| Shells | 2008 | 4 shells |
+| Box of shells | 2049 | 20 shells |
+| Rocket | 2010 | 1 rocket |
+| Box of rockets | 2046 | 5 rockets |
+| Cell | 2047 | 20 cells |
+| Cell pack | 17 | 100 cells |
+| Backpack | 8 | 10 bullets, 4 shells, 1 rocket, 20 cells, and doubles the maximum |
+| Shotgun / Super shotgun | 2001 / 82 | 8 shells (a shotgun dropped by a shotgun guy: 4) |
+| Chaingun | 2002 | 20 bullets (dropped by a chaingunner: 10) |
+| Rocket launcher | 2003 | 2 rockets |
+| Plasma gun / BFG9000 | 2004 / 2006 | 40 cells |
+
+**Carrying limits**: 200 bullets, 50 shells, 50 rockets, 300 cells; twice that with a backpack. Ammo above the limit is lost, so do not put a box of shells next to a player who is already full.
+
+**Average damage per unit of ammo**, if everything hits:
+
+| Weapon | Ammo per shot | Damage per shot | Per unit of ammo |
+| --- | --- | --- | --- |
+| Pistol, chaingun | 1 bullet | 5–15, average 10 | 10 |
+| Shotgun | 1 shell | 7 pellets × 5–15, average 70 | 70 |
+| Super shotgun | 2 shells | 20 pellets × 5–15, average 200 | 100 |
+| Rocket launcher | 1 rocket | 20–160 direct (average 90) plus up to 128 splash | about 150 on a direct hit |
+| Plasma gun | 1 cell | 5–40, average 22.5 | 22.5 |
+| BFG9000 | 40 cells | 100–800 ball plus 40 tracers of 15–120 | several hundred per target in the spray |
+| Fist / chainsaw | — | 2–20; berserk fist ×10 | — |
+
+**Health and armour:**
+
+| Item | Type | Effect |
+| --- | --- | --- |
+| Health bonus | 2014 | +1, up to 200 |
+| Stimpack | 2011 | +10, up to 100 |
+| Medikit | 2012 | +25, up to 100 |
+| Soul sphere | 2013 | +100, up to 200 |
+| Megasphere | 83 | 200 health and 200 armour (blue) |
+| Berserk | 2023 | Health to 100, fist ×10 until the map ends |
+| Armour bonus | 2015 | +1 armour, up to 200 |
+| Green armour | 2018 | 100 armour; absorbs 1/3 of damage |
+| Blue armour | 2019 | 200 armour; absorbs 1/2 of damage |
+
+On skill 1, the player also takes half damage.
+
+**What monsters deal per attack** (to judge how much health a fight costs):
+
+| Monster | Attack | Damage |
+| --- | --- | --- |
+| Zombieman | Bullet | 3–15 |
+| Shotgun guy | 3 pellets | 3–15 each |
+| Chaingunner | Bullets, rapid | 3–15 each |
+| Imp | Fireball / scratch | 3–24 |
+| Demon, spectre | Bite | 4–40 |
+| Lost soul | Charge | 3–24 |
+| Cacodemon | Ball / bite | 5–40 / 10–60 |
+| Hell knight, baron | Ball / claw | 8–64 / 10–80 |
+| Arachnotron | Plasma | 5–40 |
+| Mancubus | 6 fireballs per volley | 8–64 each |
+| Revenant | Missile / punch | 10–80 / 6–60 |
+| Arch-vile | Fire blast | 20 plus up to 70 blast, throws the player up |
+| Cyberdemon | Rocket | 20–160 plus up to 128 splash |
+| Spider Mastermind | Bullets, rapid | 3–15 per pellet, 3 pellets per shot |
+
+### Ammo: a calculation per fight
+
+1. Walk the route of the map in the order the player plays it. Split it into **fights**: a room, an ambush, a closet, a boss.
+2. For each fight, add up the monsters' **health** (appendix). Example: 6 imps (360), 4 shotgun guys (120), 2 demons (300) = 780.
+3. Decide which weapon the player will use there: the best one they have by then.
+4. **Ammo needed = health ÷ (damage per unit × hit rate)**. Players miss, shotgun pellets spread at range, and splash is uneven: use a hit rate of about 0.6 for bullets and shotguns, 0.7 for rockets and plasma. For the example with a shotgun: 780 ÷ (70 × 0.6) ≈ 19 shells.
+5. Put that much ammo **before or during** the fight, plus a margin of 20–50 % on the skill you balance for. The example needs 19–28 shells: a box of shells and a few loose shells, or the shells dropped by the shotgun guys (4 each, 16 in total) plus one box.
+6. Carry the running total: what a player has left after one fight is what they bring to the next. A map balanced fight by fight with a modest margin ends with a modest surplus.
+
+Infighting, barrels, and crushers save ammo; do not count on them, but enjoy them as a bonus. Monsters that drop weapons or clips (zombiemen, shotgun guys, chaingunners) give ammo back: count it.
+
+### Health and armour
+
+- Estimate the damage a fight costs from what the monsters can do while the player kills them: hitscanners at range always hit some, projectiles can be dodged, melee monsters hurt only up close. A rough rule from playtesting: a moderate fight on Hurt Me Plenty costs 20–50 health.
+- Place health **after** fights (the player needs it then) and armour **before** hard fights (it only helps if worn).
+- Give armour from mid-map on in long maps: green early, blue before the climax.
+- Stimpacks fill small gaps, medikits big ones. Do not overfill: health at 100 makes the next medikit worthless.
+- A soul sphere or megasphere is the classic secret reward; the map must be finishable without it.
+
+### Difficulty with skill flags
+
+Balance each skill separately: the same map with different thing flags (Chapter 7).
+
+| Skill | Monsters | Items |
+| --- | --- | --- |
+| 1–2 (Easy flag) | The core set | More health and ammo; ammo doubles on skill 1 anyway |
+| 3 (Medium flag) | Core plus extra | The balanced amount |
+| 4–5 (Hard flag) | All, including the toughest | Slightly less, or the same with more monsters |
+
+In UDB, select a group of things and set their flags at once; use the **Things filter** (by flags) to view only what one skill sees and check it. A common pattern is to put a heavy monster only on Hard and replace it by two lighter ones on Easy and Medium.
+
+### Testing the balance
+
+- **Pistol start** every map on each skill. Use `-skill 3 -warp 1` (or UDB's test) and play without cheats.
+- **Continuous play**: in a set of maps, also play from the first map onward with the inventory carried over; later maps should not become trivial.
+- **Watch the end**: if you finish with full ammo of every type and full health, there is too much; if you were punching the last imps, too little.
+- **dsda-doom and Woof!** show kills, items, secrets and time on the automap and the intermission. **Record a demo** (`-record name`) of a normal run, and watch it to see where health dropped.
+- **Ask other players**, especially less skilled ones. Mappers know where every item is; first-time players do not.
+
+## Part IX, Chapter 35: Packaging and release {#part-ix-chapter-35-packaging-and-release}
+
+### One WAD or two
+
+While working you have the map WAD (from UDB) and the resource WAD (from SLADE). For release, combine them into one file, or ship both with clear instructions. One file is easier for players.
+
+1. In SLADE, open both. In the resource WAD, select the resource lumps (markers with their contents, `PNAMES`, `TEXTURE1`, `ANIMATED`, `SWITCHES`, `UMAPINFO`, music, sounds, colormaps) and copy them.
+2. Paste them into the map WAD, or into a new release WAD into which you also paste the maps (each map marker with all its lumps).
+3. **Archive → Maintenance**: Remove Unused Patches, Textures and Flats (with all maps present), Remove Entries Duplicated from IWAD, Check Duplicate Entry Names.
+4. Add a `COMPLVL` text lump containing `boom` (or `mbf21`, `mbf`, `vanilla`). dsda-doom and Woof! then pick the right compatibility level automatically, so players do not need `-complevel` on the command line.
+5. Save under the release name, e.g. `mymap.wad`, 8 characters or fewer for the widest compatibility.
+
+If you used a texture pack, keep its licence: credit it, and check whether it allows copying textures into your WAD (most community packs do, with credit).
+
+### Final test
+
+Copy the release WAD into an empty folder and start it with only the IWAD:
+
+```
+dsda-doom -iwad DOOM2.WAD -file mymap.wad -skill 3
+```
+
+Play every map from a pistol start in the port you target, and start each map once in a second Boom-family port (Woof! if you used dsda-doom, or the other way round). Look for missing textures (smears, or the port's warning), wrong music, wrong names on the automap, and secret exits that lead to the right map.
+
+### The text file
+
+Releases come with a text file of the same name (`mymap.txt`). The idgames archive uses a template; its main fields:
+
+```
+Title                   : My Map
+Filename                : mymap.wad
+Release date            : 2026-12-13
+Author                  : Your name
+Description             : One or two sentences about the map.
+Additional Credits to   : Texture pack and music authors, testers
+
+* Play Information *
+Game                    : Doom 2
+Map #                   : MAP01
+Single Player           : Designed for
+Cooperative 2-4 Player  : Player starts only / No
+Deathmatch 2-4 Player   : No
+Difficulty Settings     : Yes
+New Sounds              : No
+New Music               : Yes
+New Graphics            : Yes
+Demos Replaced          : None
+
+* Construction *
+Base                    : New from scratch
+Build Time              : Two weeks
+Editor(s) used          : Ultimate Doom Builder, SLADE
+Known Bugs              : None
+May Not Run With        : Vanilla Doom (needs a Boom-compatible port)
+Tested With             : dsda-doom, Woof! (complevel 9)
+
+* Copyright / Permissions *
+Authors may use the contents of this file as a base for modification or reuse, provided credit is given.
+```
+
+State the **target port and complevel** clearly: most "this map is broken" reports come from players running a Boom map in a vanilla port, or a GZDoom map in dsda-doom.
+
+### Publishing
+
+- **idgames** (the Doom community's file archive, mirrored worldwide): upload the WAD and text file in a ZIP. It is permanent; upload a finished version.
+- **Doomworld forums**, "WAD Releases & Development": a thread with screenshots, the target port and a download link. Players will report bugs there; fix them and upload a new version.
+- Keep a version number in the file and the text, and a short changelog.
 
 ## Appendix: quick reference {#appendix-quick-reference}
 
@@ -1144,6 +2352,36 @@ Boom additions most used: 213/261 light transfer, 223 friction, 224/225/226 wind
 | 15 / 18 / 19 / 20 / 21 | Dead player / zombie / shotgun guy / imp / demon | no |
 | 24 | Pool of blood and flesh | no |
 
+### Ultimate Doom Builder default keys
+
+| Key | Action |
+| --- | --- |
+| V / L / S / T | Vertices / Linedefs / Sectors / Things mode |
+| W | Visual (3D) mode on and off |
+| Insert, Ctrl+D | Start drawing lines (in 2D); insert a thing (Things and visual mode) |
+| Ctrl+Shift+D / Shift+Alt+D / Ctrl+Alt+D | Draw rectangle / ellipse / curve |
+| Right-click | Properties of the highlighted or selected elements |
+| C | Clear selection |
+| E | Edit selection: move, rotate, scale, flip |
+| F / Shift+F | Flip linedefs / flip sidedefs |
+| J / Shift+J | Join / merge sectors |
+| M | Make sector mode |
+| Shift+D | Make door |
+| G / Ctrl+G / Shift+G | Gradient of brightness / floor heights / ceiling heights |
+| Ctrl+Shift+C / Ctrl+Alt+V | Copy / paste properties |
+| `[` / `]` | Grid smaller / larger |
+| H / I | Highlight / event lines on and off |
+| F2 / F5 / F6 | Map options / preferences / game configurations |
+| F3 / F4 | Find and replace / map analysis |
+| F8 | Reload resources |
+| F9 / Ctrl+F9 | Test map / test from current position |
+| Visual mode: E S D F | Move (forward, left, back, right) |
+| Visual mode: wheel, Shift+wheel, Ctrl+wheel | Height ±8, height ±1, light ±8 |
+| Visual mode: A / Shift+A / Ctrl+A | Auto-align x / y / both |
+| Visual mode: L / U | Toggle lower / upper unpegged |
+| Visual mode: Ctrl+C, middle-click, Shift+middle-click | Copy texture, paste texture, flood-fill paste |
+| Visual mode: Ctrl+right-click | Texture browser |
+
 ## Further reading {#further-reading}
 
 The numbers and rules in this book were checked against the first three sources below. Where documentation and engine disagree (the timings of sector types 12 and 13, for example), the engine code wins, because it is what actually runs.
@@ -1168,4 +2406,5 @@ The numbers and rules in this book were checked against the first three sources 
 
 ### Tools
 
-- **Ultimate Doom Builder**, **Eureka** and **SLADE**: the editors from the Introduction. Their manuals and the game configurations they ship list every special they support for each target format.
+- **Ultimate Doom Builder**, **Eureka** and **SLADE**: the editors from the Introduction. Their manuals and the game configurations they ship list every special they support for each target format. The key bindings, menu names and options in Parts VI and VII were checked against the current UDB and SLADE source code (`UltimateDoomBuilder/UltimateDoomBuilder` and `sirjuddington/SLADE` on GitHub); menus move between versions, so if one is not where this book says, look one menu over or use the program's search.
+- **idgames text file template** (`template.txt` in the idgames archive): the standard release notes of Chapter 35.
