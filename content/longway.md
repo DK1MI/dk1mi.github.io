@@ -1,9 +1,9 @@
 ---
-title: A DOOM II Megawad: The Long Way Down
+title: A Doom II Megawad: The Long Way Down
 date: 2026-12-14
 ---
 
-I guess the time has come to release my very first DOOM WAD - even if I feel unprepared for this. 
+I guess the time has come to release my very first Doom WAD - even if I feel unprepared for this. 
 It is a 31-map Megawad called "The Long Way Down" and comes in three episodes and one secret level. 
 All is functional and everything looks good to me but I am not sure if it is nicely balanced. If you 
 play it, I would be very grateful if you [would send me an email](/about) and tell me if you liked it 
