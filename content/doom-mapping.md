@@ -7,7 +7,7 @@ A Doom map is a flat drawing with heights attached: points, lines, the two faces
 
 ### Updates
 
-**2026-12-15:** Added teleport-in rooms against door fights to Chapter 30: a pen of monsters that teleport onto a few pads once the player is inside, how to build and test it in UDB, and the pitfalls.
+**2026-12-15:** Added two techniques against door fights to Chapter 30: teleport-in rooms (a pen of monsters that teleport onto a few pads once the player is inside) and closets in the room's walls that open when the player enters; when to use which, how to build and test them in UDB, and the pitfalls.
 
 **2026-12-13:** Added the practical half (Parts VI to IX): SLADE, Ultimate Doom Builder, a cookbook of recipes (doors, secrets, hurt floors, teleporters, Boom effects, custom textures, level info, music) and a chapter on balancing ammo, health and armour.
 
@@ -1045,7 +1045,7 @@ A **soft-lock** is any state where the player is alive but can no longer finish 
 - **Use height and cover.** Monsters on ledges and in windows, behind bars, in the dark; cover for the player to use.
 - **Make ambushes fair.** The player should be able to survive the surprise on first try with the weapons they have, and should see why it happened.
 - **Respect the placement rules** from Chapter 7: no monster in a wall, none overlapping, enough headroom, nothing blocking a door.
-- **Avoid door fights.** A big room full of monsters that sees the player at its entrance turns into a fight through the doorway. Keep the entrance out of most monsters' sight (cover, a bend, a raised floor), or let the room fill only once the player is inside (teleport-in rooms, Chapter 30).
+- **Avoid door fights.** A big room full of monsters that sees the player at its entrance turns into a fight through the doorway. Keep the entrance out of most monsters' sight (cover, a bend, a raised floor), or let the room fill only once the player is inside (teleport-in rooms or wall closets, Chapter 30).
 - **Grow the challenge** through the map and from map to map; in a series, later maps can take more and tougher monsters.
 
 ### Skill levels
@@ -1846,6 +1846,47 @@ Monsters arrive asleep: a teleport makes no noise that wakes anything. They wake
 **Testing.** Test in a copy of the map from which every monster outside the pens has been removed; otherwise ordinary monsters fight the test player and hide what the pens do. Stand outside an entrance without moving: the room must stay empty. Walk in: the first monsters appear within a second or two. To test the retry, block every pad but one with a solid decoration and the last one with a barrel, walk in and shoot the barrel: monsters must still arrive there. Finally press use on every door and switch near a trigger, from both sides.
 
 **The per-monster variant.** Instead of a few pads, every monster can get its own lane, destination and tag, and appear exactly where it was placed. It keeps the original layout but makes hundreds of tags and lines, and is hard to edit by hand; only worth it with a script that builds it.
+
+### Closets against door fights
+
+Teleport-in rooms are one answer to door fights; **monster closets** are the other, and the classic one: the room starts empty, its monsters wait behind the walls, and the walls open when the player is inside. Nothing waits in view of the doorway, and the room looks as designed once the closets are open. The basic closet is described above (A monster closet); this section is about turning a whole room's monsters into closets.
+
+**Closets or teleports?**
+
+| Choose closets when | Choose teleports when |
+| --- | --- |
+| The room is an enclosed hall | The area is open sky: yards, canyons, lakes |
+| There is empty space behind its walls for the closets | The walls back onto other rooms, or there is room for only a few closets |
+| You want the arrival to look built: walls sliding up, shooters stepping onto a gallery | Many monsters must arrive, or the room has many entrances and no good walls |
+| You can check the closet faces by eye in the editor | You want to edit arrivals later without touching the room's walls |
+
+**Where a closet fits.** A closet is a door slab 16 deep in the wall plus the closet behind it, 96 deep for small monsters and 128 or more for big ones (a mancubus needs about 104, an arachnotron 136), 128 or 192 wide. The whole space behind the wall must be empty: no other sector, no line within a few units. Then three rules:
+
+- **Away from the entrances**: at least about 192 units from every way in, or the wall opens in the player's face and the fight moves back to the doorway.
+- **Nothing in front**: no solid decoration or barrel within about 96 units in front of the closet, or it blocks the way out. Check your lamps, columns and skull poles.
+- **Spread out**: closets on different walls, so the fight comes from several sides, and on galleries or ledges where the room has them, so the shooters appear where they stood before.
+
+**Building the closets in UDB:**
+
+1. **Split the wall line** where the closet goes: insert vertices at both ends of the opening. The piece between becomes the door face.
+2. **Draw the slab and the closet** behind it: the slab 16 deep with floor = ceiling = the room's floor; the closet as deep as needed with the room's floor and a ceiling 128 above it (or the room's ceiling, if that is lower). The face line now has the room on its front and the slab on its back.
+3. **Texture the face** with the wall's texture in the **upper** slot, so it reads as wall while closed and the texture rides up with the door. To continue the wall's pattern exactly:
+   - **x offset**: the wall's x offset plus the distance from the start of the original wall line to the face's start (UDB's auto-align does the same along a run).
+   - **y offset**: if the wall is drawn from the ceiling (no lower unpegged flag), use (room ceiling − (room floor + texture height) + wall's y offset), reduced modulo the texture height; if the wall has lower unpegged, use the wall's own y offset.
+4. **Flags**: on the face, **secret** (the automap draws a plain wall); on the slab's side lines (the door tracks) **lower unpegged**; on all closet lines **not shown on automap**.
+5. **Tag** all slabs of the room with one tag T. A slab opens to the lowest neighbouring ceiling minus 4, which is the closet's ceiling.
+6. **Fill the closets**: the biggest monsters first, into closets deep enough; shooters into closets that open onto galleries and ledges, melee monsters onto the floor. Keep every monster's skill flags, face them into the room, and leave them without the ambush flag so they come out at the first shot.
+7. **Triggers**: every entrance gets a W1 line with **2** (open door, stays) and tag T; where the entrance line already has an action, draw a free-standing line just inside. Give every trigger **pass use** (Chapter 30, teleport-in rooms: the use key).
+8. **Rebuild nodes** and check the faces in the editor's 3D view: the closed closets should be invisible, unless you want a hint.
+
+**Pitfalls:**
+
+- **Monsters that do not fit stay in the room.** That is fine for a few small ones (a short fight at the door is normal Doom), but count them.
+- **Low rooms**: a closet cannot be taller than the room. In a room under 128 high, the closet gets the room's ceiling, and tall monsters (64 units: knights, barons, mancubi) need at least 68.
+- **Opening by sound**: closet monsters hear nothing while their door is shut. Once open, they wake at the player's first shot or when they see him.
+- **Existing traps**: do not put closets in walls that already open (secret doors, existing closets, lowering walls), and check that the new triggers do not sit on lines that already have an action.
+
+**Testing** works as for teleport-in rooms: stand in the doorway without moving (the room must stay empty and the walls closed), walk in (the walls open and the monsters come out), press use on every door and switch near a trigger, and run a check for monsters stuck in walls or in each other inside the closets.
 
 ### Exits
 
