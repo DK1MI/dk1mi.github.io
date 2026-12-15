@@ -7,6 +7,8 @@ A Doom map is a flat drawing with heights attached: points, lines, the two faces
 
 ### Updates
 
+**2026-12-15:** Added teleport-in rooms against door fights to Chapter 30: a pen of monsters that teleport onto a few pads once the player is inside, how to build and test it in UDB, and the pitfalls.
+
 **2026-12-13:** Added the practical half (Parts VI to IX): SLADE, Ultimate Doom Builder, a cookbook of recipes (doors, secrets, hurt floors, teleporters, Boom effects, custom textures, level info, music) and a chapter on balancing ammo, health and armour.
 
 ## Contents
@@ -1043,6 +1045,7 @@ A **soft-lock** is any state where the player is alive but can no longer finish 
 - **Use height and cover.** Monsters on ledges and in windows, behind bars, in the dark; cover for the player to use.
 - **Make ambushes fair.** The player should be able to survive the surprise on first try with the weapons they have, and should see why it happened.
 - **Respect the placement rules** from Chapter 7: no monster in a wall, none overlapping, enough headroom, nothing blocking a door.
+- **Avoid door fights.** A big room full of monsters that sees the player at its entrance turns into a fight through the doorway. Keep the entrance out of most monsters' sight (cover, a bend, a raised floor), or let the room fill only once the player is inside (teleport-in rooms, Chapter 30).
 - **Grow the challenge** through the map and from map to map; in a series, later maps can take more and tougher monsters.
 
 ### Skill levels
@@ -1786,6 +1789,63 @@ Variants: a wall that sinks (a sector with its floor raised to its ceiling, W1 *
 1. The key on a small raised pedestal sector.
 2. Four W1 lines around it, each with the closet action (2, 38 …) and the closet tag. Whatever side the player walks in from, the trap fires.
 3. Give the player room to fight and a way out: the closets should open behind or beside the player, not block the only exit.
+
+### Teleport-in rooms: against door fights
+
+A **door fight** happens when a big room full of monsters is entered through a door: the monsters see the player in the doorway, wake, and the player steps back and kills them one by one through the opening. It is safe for the player and dull, and it wastes the room's design. Players notice it quickly.
+
+**Why the ambush flag does not fix it.** An ambush ("deaf") monster ignores noise, but only as long as it cannot also see the player: when the player fires, every ambush monster with a line of sight to him wakes, wherever it faces (Chapter 9). Turning monsters away from the door lets the player walk in unseen, but the first shot from the doorway still starts a door fight. It also leaves many monsters staring at walls.
+
+**The teleport-in room.** The room starts empty. Its monsters wait in a sealed **pen** outside the map. When the player is inside the room, the pen opens and the monsters teleport onto a few **pads** in the room, a few at a time. Nothing can be shot from the doorway because nothing is there yet.
+
+```
+ pen box (conveyor east)        barrier   pad lines        return strip (conveyor east)
+ +--------------------------+----------+  126 / 267   +------+------+------+------+------+
+ | return  row 1: o o o o  ->|  floor   |-> pad A     |      |      |      |      |      |
+ | spots   row 2: o o o    ->|   +32    |-> pad B     |   126 to return spots, four times|
+ |  x x    row 3: o o o o  ->|  W1 38   |-> pad C     |      |      |      |      |      |
+ +--------------------------+----------+              +------+------+------+------+------+
+          all sectors on one tag P; a 252 control line on tag P pushes everything east
+```
+
+| Part | How it is built | What it does |
+| --- | --- | --- |
+| Pen box | One sector far outside the map, tag P. The monsters stand in one row per pad | Holds the room's monsters. Sealed: no sound or sight reaches them |
+| Conveyor | A small control sector with a Boom 252 line (carry, no scroll) on tag P, 64 long, running east | Pushes everything in the pen, the barrier and the return strip east, about 2 units per tic |
+| Barrier | A strip 32 wide east of the pen, floor 32 higher, tag P | Holds the monsters back until the room is entered |
+| Triggers | Every line the player can cross into the room: W1 38 (floor lower to lowest neighbour), tag P | Lowers the barrier to the pen's floor |
+| Pad lines | The barrier's east edge, split into one line segment per row: 126 (WR monster-only teleport, with fog) to the pad's tag | Sends each monster of a row to that row's pad |
+| Pads | A small square sector in the room with the pad tag and a teleport destination thing (type 14) | Where the monsters appear, facing the thing's angle |
+| Return strip | Five strips east of the pad lines, tag P, with four 126 lines leading to four small **return spots** (tagged square sectors with destination things) at the pen's west end | A monster whose pad is occupied rides on and is sent back to the end of the queue to try again |
+
+Monsters arrive asleep: a teleport makes no noise that wakes anything. They wake when they see the player or when he fires. A monster cannot teleport onto a spot another thing stands on, so a pad takes the next monster once the previous one has walked off it. In practice: the first few arrive at once, the rest follow in waves as soon as the fight starts.
+
+**Building one in UDB:**
+
+1. **Decide the room.** The sectors whose monsters can see an entrance, plus everything connected to them without a door. Write down every way in: doors, open archways, stairs, lifts, teleporters.
+2. **Draw the pen** in empty space well outside the map, so no line of it is near the playable area: the pen box, the barrier strip, five return strips, and four 16 × 16 return-spot squares at the pen's west end. Same floor and ceiling heights everywhere (for example 0 and 128), the barrier's floor 32. Give pen, barrier and return strips one new tag P; give each return spot its own tag and a destination thing.
+3. **Draw the conveyor control sector** beside the pen and put special 252, tag P, on one of its lines that runs east, 64 long (Chapter 31).
+4. **Choose the pads**: three to six spots spread over the room where groups of monsters stood, at least about 192 units from every entrance (or monsters appear in the player's face) and clear of walls and ledges for the largest monster that uses them. Draw a 32 × 32 or 64 × 64 square there with the room's floor, ceiling, flats and light (but not the secret special), give it a new pad tag, and put a destination thing in it.
+5. **Split the barrier's east edge** into one segment per pad and give each segment special 126 and its pad tag. The segments' front sides must face the pen: teleport lines only work when crossed from the front.
+6. **Move the monsters** into the pen, each into the row of the pad it should use, with a gap between them. Keep their skill flags.
+7. **Add the triggers.** On every entrance line that has no action yet: W1 38, tag P. Where the entrance is a door face or another action line, draw a free-standing line just inside the room, parallel to it, with both sides in the same sector, and give it W1 38, tag P.
+8. **Set two flags on every trigger line**: **pass use action** (Boom, 512), or the use key hits the trigger instead of a door or switch behind it; and on every helper line **not shown on automap** (128).
+9. **Test it** (see below).
+
+**Pitfalls:**
+
+- **Floors with an effect tag.** A pad sector gets its own tag, so on ice, mud, a sky-transfer area or a moving floor it would lose that effect in its square. There, use Boom's silent monster-only line teleport **267** instead of 126: the destination is a short free-standing line in the room with the pad tag, and the monster appears on its front side. Boom picks the lowest-numbered line with the tag, so draw the destination line before the pad lines (or check the numbering). Silent means no fog.
+- **Retry that jams.** A strip that pushes blocked monsters back west, against the queue, looks like a simpler retry but jams at the teleport line: the monster can never cross again and stays in the pen for good, and 100 % kills become impossible. Keep everything after the pad lines moving east and send failed monsters back by teleport.
+- **The use key.** Doom's use trace stops at the first line with an action. A trigger 8–16 units in front of a door face makes the door unusable from that side, and every untouched W1 trigger keeps blocking forever, because a W1 line only clears itself. Pass use (512) on all triggers prevents it.
+- **Bosses and set pieces.** Leave a boss in its arena, and leave rooms alone whose fights run on a timetable (voodoo-doll scripts, timed crushers or stairs): pads must not sit on moving or sinking floors.
+- **Starts and dolls.** If the player start or a voodoo doll lies inside the room, the triggers are never crossed and the monsters never arrive. Check both.
+- **Every way in needs a trigger.** A missed entrance means a room that stays empty, and monsters that can never be killed.
+
+**Editing later** is simple: drag a monster into a pen row to add it to that pad, delete it to remove it, drag a pad sector (with its thing) to move the arrival spot. Keep the tags.
+
+**Testing.** Test in a copy of the map from which every monster outside the pens has been removed; otherwise ordinary monsters fight the test player and hide what the pens do. Stand outside an entrance without moving: the room must stay empty. Walk in: the first monsters appear within a second or two. To test the retry, block every pad but one with a solid decoration and the last one with a barrel, walk in and shoot the barrel: monsters must still arrive there. Finally press use on every door and switch near a trigger, from both sides.
+
+**The per-monster variant.** Instead of a few pads, every monster can get its own lane, destination and tag, and appear exactly where it was placed. It keeps the original layout but makes hundreds of tags and lines, and is hard to edit by hand; only worth it with a script that builds it.
 
 ### Exits
 
