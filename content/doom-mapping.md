@@ -7,6 +7,8 @@ A Doom map is a flat drawing with heights attached: points, lines, the two faces
 
 ### Updates
 
+**2026-12-17:** Reworked the teleport-in rooms in Chapter 30 after playtesting: returns are now line-to-line teleports (267) with their own exit lines, and the pen gets a fake water surface (242) so the conveyor also carries cacodemons and lost souls. New pitfalls: single return spots, floating monsters, barrels next to pads; and a better test.
+
 **2026-12-15:** Added two techniques against door fights to Chapter 30: teleport-in rooms (a pen of monsters that teleport onto a few pads once the player is inside) and closets in the room's walls that open when the player enters; when to use which, how to build and test them in UDB, and the pitfalls.
 
 **2026-12-13:** Added the practical half (Parts VI to IX): SLADE, Ultimate Doom Builder, a cookbook of recipes (doors, secrets, hurt floors, teleporters, Boom effects, custom textures, level info, music) and a chapter on balancing ammo, health and armour.
@@ -1799,13 +1801,14 @@ A **door fight** happens when a big room full of monsters is entered through a d
 **The teleport-in room.** The room starts empty. Its monsters wait in a sealed **pen** outside the map. When the player is inside the room, the pen opens and the monsters teleport onto a few **pads** in the room, a few at a time. Nothing can be shot from the doorway because nothing is there yet.
 
 ```
- pen box (conveyor east)        barrier   pad lines        return strip (conveyor east)
+ pen box (conveyor east)          barrier   pad lines        return strip (conveyor east)
  +--------------------------+----------+  126 / 267   +------+------+------+------+------+
- | return  row 1: o o o o  ->|  floor   |-> pad A     |      |      |      |      |      |
- | spots   row 2: o o o    ->|   +32    |-> pad B     |   126 to return spots, four times|
- |  x x    row 3: o o o o  ->|  W1 38   |-> pad C     |      |      |      |      |      |
+ | E1  E2  E3  E4 o o o o ->|  floor   |-> pad A     |  R1  |  R2  |  R3  |  R4  |      |
+ | |   |   |   |  o o o   ->|   +32    |-> pad B     |  267 line-to-line back to the    |
+ | |   |   |   |  o o o o ->|  W1 38   |-> pad C     |  exit line E1..E4 with its tag   |
  +--------------------------+----------+              +------+------+------+------+------+
-          all sectors on one tag P; a 252 control line on tag P pushes everything east
+   all sectors on one tag P; a 252 control line on tag P pushes everything east;
+   a 242 control sector on tag P puts a fake water surface just under the pen ceiling
 ```
 
 | Part | How it is built | What it does |
@@ -1816,26 +1819,32 @@ A **door fight** happens when a big room full of monsters is entered through a d
 | Triggers | Every line the player can cross into the room: W1 38 (floor lower to lowest neighbour), tag P | Lowers the barrier to the pen's floor |
 | Pad lines | The barrier's east edge, split into one line segment per row: 126 (WR monster-only teleport, with fog) to the pad's tag | Sends each monster of a row to that row's pad |
 | Pads | A small square sector in the room with the pad tag and a teleport destination thing (type 14) | Where the monsters appear, facing the thing's angle |
-| Return strip | Five strips east of the pad lines, tag P, with four 126 lines leading to four small **return spots** (tagged square sectors with destination things) at the pen's west end | A monster whose pad is occupied rides on and is sent back to the end of the queue to try again |
+| Return strip | Five strips east of the pad lines, tag P, with four return lines R1–R4: **267** (WR silent line-to-line teleport, monsters only), each with its own tag | A monster whose pad is occupied rides on and is sent back to the end of the queue to try again |
+| Exit lines | Four free-standing lines E1–E4 across the pen near its west end, each with the tag of one return line, running the opposite way to it, spaced twice the largest monster's radius plus 8 | Where returned monsters come out: at the height they went in, so the rows never compete for one spot |
+| Water | A small control sector with a Boom **242** line (transfer heights) on tag P, its floor 1 unit under the pen ceiling | A fake water surface. A Boom conveyor carries floating monsters (cacodemons, lost souls) only under water |
 
 Monsters arrive asleep: a teleport makes no noise that wakes anything. They wake when they see the player or when he fires. A monster cannot teleport onto a spot another thing stands on, so a pad takes the next monster once the previous one has walked off it. In practice: the first few arrive at once, the rest follow in waves as soon as the fight starts.
 
 **Building one in UDB:**
 
 1. **Decide the room.** The sectors whose monsters can see an entrance, plus everything connected to them without a door. Write down every way in: doors, open archways, stairs, lifts, teleporters.
-2. **Draw the pen** in empty space well outside the map, so no line of it is near the playable area: the pen box, the barrier strip, five return strips, and four 16 × 16 return-spot squares at the pen's west end. Same floor and ceiling heights everywhere (for example 0 and 128), the barrier's floor 32. Give pen, barrier and return strips one new tag P; give each return spot its own tag and a destination thing.
-3. **Draw the conveyor control sector** beside the pen and put special 252, tag P, on one of its lines that runs east, 64 long (Chapter 31).
-4. **Choose the pads**: three to six spots spread over the room where groups of monsters stood, at least about 192 units from every entrance (or monsters appear in the player's face) and clear of walls and ledges for the largest monster that uses them. Draw a 32 × 32 or 64 × 64 square there with the room's floor, ceiling, flats and light (but not the secret special), give it a new pad tag, and put a destination thing in it.
-5. **Split the barrier's east edge** into one segment per pad and give each segment special 126 and its pad tag. The segments' front sides must face the pen: teleport lines only work when crossed from the front.
-6. **Move the monsters** into the pen, each into the row of the pad it should use, with a gap between them. Keep their skill flags.
-7. **Add the triggers.** On every entrance line that has no action yet: W1 38, tag P. Where the entrance is a door face or another action line, draw a free-standing line just inside the room, parallel to it, with both sides in the same sector, and give it W1 38, tag P.
-8. **Set two flags on every trigger line**: **pass use action** (Boom, 512), or the use key hits the trigger instead of a door or switch behind it; and on every helper line **not shown on automap** (128).
-9. **Test it** (see below).
+2. **Draw the pen** in empty space well outside the map, so no line of it is near the playable area: the pen box, the barrier strip and five return strips. Same floor and ceiling heights everywhere (for example 0 and 128), the barrier's floor 32. Give pen, barrier and return strips one new tag P.
+3. **Draw the conveyor control sector** beside the pen and put special 252, tag P, on one of its lines that runs east, 64 long (Chapter 31). Draw a second small control sector with its floor 1 unit under the pen ceiling (127 for a ceiling of 128) and put special 242, tag P, on one of its lines: the pen is now "under water", and floating monsters ride the conveyor too.
+4. **Make the return lines.** The four lines between the return strips get special 267 and a new tag each, R1 to R4, front side facing west. For each, draw an exit line across the pen near its west end, from wall to wall less 4 units at each end, both sides in the pen sector, with the same tag and **running the opposite way** (so the monster keeps moving east). Space the exits twice the largest monster's radius plus 8 apart, the first one that far from the west wall.
+5. **Choose the pads**: three to six spots spread over the room where groups of monsters stood, at least about 192 units from every entrance (or monsters appear in the player's face) and clear of walls and ledges for the largest monster that uses them. Draw a 32 × 32 or 64 × 64 square there with the room's floor, ceiling, flats and light (but not the secret special), give it a new pad tag, and put a destination thing in it.
+6. **Split the barrier's east edge** into one segment per pad and give each segment special 126 and its pad tag. The segments' front sides must face the pen: teleport lines only work when crossed from the front.
+7. **Move the monsters** into the pen, each into the row of the pad it should use, with a gap between them. Keep their skill flags.
+8. **Add the triggers.** On every entrance line that has no action yet: W1 38, tag P. Where the entrance is a door face or another action line, draw a free-standing line just inside the room, parallel to it, with both sides in the same sector, and give it W1 38, tag P.
+9. **Set two flags on every trigger line**: **pass use action** (Boom, 512), or the use key hits the trigger instead of a door or switch behind it; and on every helper line **not shown on automap** (128).
+10. **Test it** (see below).
 
 **Pitfalls:**
 
 - **Floors with an effect tag.** A pad sector gets its own tag, so on ice, mud, a sky-transfer area or a moving floor it would lose that effect in its square. There, use Boom's silent monster-only line teleport **267** instead of 126: the destination is a short free-standing line in the room with the pad tag, and the monster appears on its front side. Boom picks the lowest-numbered line with the tag, so draw the destination line before the pad lines (or check the numbering). Silent means no fog.
 - **Retry that jams.** A strip that pushes blocked monsters back west, against the queue, looks like a simpler retry but jams at the teleport line: the monster can never cross again and stays in the pen for good, and 100 % kills become impossible. Keep everything after the pad lines moving east and send failed monsters back by teleport.
+- **One return spot per return line.** The obvious return, a 126 line to a destination thing at the pen's west end, fails in practice: the rows reach a return line side by side, only one monster gets the spot, and the others ride on. After the last return line they are pushed against the end wall, asleep, for good. Line-to-line returns (267) put each monster back at its own height, so the rows never compete. Keep return spots away from the walls, too: a monster placed closer to a wall than its radius sticks in it.
+- **Floating monsters.** A Boom conveyor carries a thing only if it stands on the floor and has gravity, or if it is under water. An asleep cacodemon or lost soul in a dry pen never moves, and every monster behind it in its row stays stuck. The 242 water control sector fixes it; nothing of it is visible, because nobody ever sees the pen.
+- **Barrels and decorations at a pad.** A monster cannot teleport onto a spot another solid thing overlaps. A barrel 38 units from a pad keeps every monster with a radius over 28 (demons, cacodemons, mancubi) out for good. Keep a pad farther from solid things than the largest radius of its row plus theirs.
 - **The use key.** Doom's use trace stops at the first line with an action. A trigger 8–16 units in front of a door face makes the door unusable from that side, and every untouched W1 trigger keeps blocking forever, because a W1 line only clears itself. Pass use (512) on all triggers prevents it.
 - **Bosses and set pieces.** Leave a boss in its arena, and leave rooms alone whose fights run on a timetable (voodoo-doll scripts, timed crushers or stairs): pads must not sit on moving or sinking floors.
 - **Starts and dolls.** If the player start or a voodoo doll lies inside the room, the triggers are never crossed and the monsters never arrive. Check both.
@@ -1843,7 +1852,7 @@ Monsters arrive asleep: a teleport makes no noise that wakes anything. They wake
 
 **Editing later** is simple: drag a monster into a pen row to add it to that pad, delete it to remove it, drag a pad sector (with its thing) to move the arrival spot. Keep the tags.
 
-**Testing.** Test in a copy of the map from which every monster outside the pens has been removed; otherwise ordinary monsters fight the test player and hide what the pens do. Stand outside an entrance without moving: the room must stay empty. Walk in: the first monsters appear within a second or two. To test the retry, block every pad but one with a solid decoration and the last one with a barrel, walk in and shoot the barrel: monsters must still arrive there. Finally press use on every door and switch near a trigger, from both sides.
+**Testing.** Test in a copy of the map from which every monster outside the pens has been removed; otherwise ordinary monsters fight the test player and hide what the pens do. Stand outside an entrance without moving: the room must stay empty. Walk in: the first monsters appear within a second or two. Then test the bad case: trigger the room, leave it at once, wait a minute out of sight, come back and fight. Every monster of the pen must arrive, cacodemons included; check the kill count at the end, and look into the pen with noclip if one is missing. Finally press use on every door and switch near a trigger, from both sides.
 
 **The per-monster variant.** Instead of a few pads, every monster can get its own lane, destination and tag, and appear exactly where it was placed. It keeps the original layout but makes hundreds of tags and lines, and is hard to edit by hand; only worth it with a script that builds it.
 
