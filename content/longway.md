@@ -3,24 +3,32 @@ title: A Doom II Megawad: The Long Way Down
 date: 2026-12-14
 ---
 
+*Update 2026-12-18:* Released version 1.2 with lots of improvements (see below) 
+
 I guess the time has come to release my very first Doom WAD - even if I feel unprepared for this. 
 It is a 31-map Megawad called "The Long Way Down" and comes in three episodes and one secret level. 
 All is functional and everything looks good to me but I am not sure if it is nicely balanced. If you 
 play it, I would be very grateful if you [would send me an email](/contact) and tell me if you liked it 
 and also how I can improve it.
 
+![](/img/longway-13.jpg)
+
 For a full description of the WAD, I'll just quote here the WAD's readme file. Please find some 
 screenshots and the download link at the end of this article.
+
 
 ```
 ===========================================================================
 Advanced engine needed  : Boom compatible, e.g. dsda-doom (comp lvl 9),
                           PrBoom+, Woof!, Eternity, GZDoom
 Primary purpose         : Single play (co-op works too)
+                          optimized for UV and pistol starts
 ===========================================================================
 Title                   : The Long Way Down
 Filename                : longway.wad
-Release date            : 2026-12-14
+Release dates           : v1.0 2026-12-14
+                          v1.1 2026-12-15
+                          v1.2 2026-12-26
 Author                  : odie
 Email Address           : doom@rz01.org
 Other Files By Author   : none, this is my first WAD ever
@@ -45,13 +53,22 @@ Description             : A 31-map megawad for Doom II in three episodes
 
                           It has three skill levels with their own monster
                           placement. Every map has multiple secrets.
-                          
+
 Additional Credits to   : Ola Björling (ukiro) for the OTEX 1.1 texture
                           pack (used with permission, see below).
                           id Software for Doom II.
                           The dsda-doom and Boom teams.
                           aRottenKomquat for his excellent UDB tutorial
                           Universal Doom Builder and SLADE
+                          Mustangtel and stridertech for their feedback
+
+Changelog               : v1.1 // Changed all secret doors to open like
+                                  regular doors, added more hints, fixed
+                                  issues with monsters stuck in decorations
+                          v1.2 // Rebalanced all maps for UV and pistol starts
+                                  Fixed a lot of texture bugs
+                                  Added teleport-in room to fix door fighting
+                                  Added custom title/credit/intermission screen
 ===========================================================================
 * What is included *
 
@@ -197,7 +214,7 @@ May Not Run With        : Vanilla Doom / Chocolate Doom (Boom specials,
                           OTEX texture sizes, map sizes). Ports without
                           UMAPINFO show Doom II's level names and use the
                           original MAP30 ending.
-Tested With             : dsda-doom v0.30.2
+Tested With             : dsda-doom v0.30.2 complevel 9
 
 
 * Copyright / Permissions *
