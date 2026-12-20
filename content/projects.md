@@ -43,11 +43,11 @@ Below is a list of selected software and hardware projects that I have worked on
 | pass Patch | Patch for the pass password manager to show passwords hidden (red on red) via SSH | [Post](/patch-for-the-cli-password-manager-pass/) | in the post |
 | Nmap SQLite Output | NSE script that stores Nmap scan results in an SQLite database | [Post](/nse-script-sqlite-output-for-nmap/) | [nmap-sqlite-output.tar.gz](/files/nmap-sqlite-output.tar.gz) |
 
-## Doom related projects {#doom}
+## Doom related Projects {#doom}
 
 | Project | Description | Blog Post | Code / Download |
 |---|---|---|---|
-| A Doom II Megawad: The Long Way Down | My first ever mapping project, a Doom 2 Megawad with 31 maps called "The Long Way Down". | [Post](/longway/) | - |
+| A Doom II Megawad: The Long Way Down | My first ever mapping project, a Doom 2 Megawad with 31 maps called "The Long Way Down" | [Post](/longway/) | [WAD](/files/longway.zip) |
 | UDBScripts for Doom mapping | A collection of UDBScript scripts for Ultimate Doom Builder (UDB) | - | [GitHub](https://github.com/DK1MI/udb-scripts) |
 | doomcheck | Doom map checker, simulates a player walking through a map and reports bugs | - | [GitHub](https://github.com/DK1MI/doomcheck) |
 | Doom Mapping: How Maps Are Built | A tutorial/book on how Doom maps are built, explaining all internals as well as the tools used | [Post](/doom-mapping/) | - |
