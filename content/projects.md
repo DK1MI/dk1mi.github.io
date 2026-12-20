@@ -5,6 +5,7 @@ title: Projects
 Below is a list of selected software and hardware projects that I have worked on in the past, sorted by category and listed newest first within each one:
 
 - [Software](#software)
+- [Doom related Projects](#doom)
 - [Radio & Electronics Builds/Projects](#builds)
 - [Antennas & Ground Stations](#antennas)
 - [Mods & Repairs](#mods)
@@ -15,8 +16,8 @@ Below is a list of selected software and hardware projects that I have worked on
 
 | Project | Description | Blog Post | Code / Download |
 |---|---|---|---|
+| MikroTik: Forcing DNS through Pi-hole with automatic failover | Tutorial on how to enforce all DNS traffic to go through a Pi-Hole server on RouterOS | [Post](/routeros-pihole/) | - |
 | 10W QMX Transceiver | Build of a QMX Transceiver with the PA0RDT 10W mod | [Post](/qmx-10w/) | - |
-| COZYDOOM.WAD | A Doom WAD that replaces monsters in Doom, plus a web based builder to create your own variant | [Post](/cozydoom-post/) | [WAD v1.1](/files/COZYDOOM_v1.1.WAD), [Builder](https://cozydoom.rz01.org) |
 | Backupkrake | Self-hosted, centrally monitored backup solution for my home and remote servers | [Post](/backupkrake-post/) | [GitHub](https://github.com/DK1MI/backupkrake) |
 | rz01.org SSG | Dependency-free static site generator in Python 3 that builds this website | [Post](/ssg/) | [GitHub](https://github.com/DK1MI/dk1mi.github.io) |
 | Web SDR → Radio Sync | Chrome extension that syncs a WebSDR with my radio, shows POTA/SOTA/WWFF spots and logs to Cloudlog/Wavelog | [Post](/websdr-radio-sync/), [Update](/websdr-radio-sync-store/) | [GitHub](https://github.com/DK1MI/websdr-radio-sync), [Chrome Web Store](https://chromewebstore.google.com/detail/web-sdr-%E2%86%92-radio-sync/ijdhjmmjgenlhgceppmhopmajkjigfhh) |
@@ -41,6 +42,18 @@ Below is a list of selected software and hardware projects that I have worked on
 | esm2markdown | Converts McAfee SIEM correlation rule exports to Markdown documentation | [Post](/correlation-rule-documentation-generator-for-mcafee-siem/) | [esm2markdown.tar.gz](/files/esm2markdown.tar.gz) |
 | pass Patch | Patch for the pass password manager to show passwords hidden (red on red) via SSH | [Post](/patch-for-the-cli-password-manager-pass/) | in the post |
 | Nmap SQLite Output | NSE script that stores Nmap scan results in an SQLite database | [Post](/nse-script-sqlite-output-for-nmap/) | [nmap-sqlite-output.tar.gz](/files/nmap-sqlite-output.tar.gz) |
+
+## Doom related projects {#doom}
+
+| Project | Description | Blog Post | Code / Download |
+|---|---|---|---|
+| A Doom II Megawad: The Long Way Down | My first ever mapping project, a Doom 2 Megawad with 31 maps called "The Long Way Down". | [Post](/longway/) | – |
+| UDBScripts for Doom mapping | A collection of UDBScript scripts for Ultimate Doom Builder (UDB) | - | [GitHub](https://github.com/DK1MI/udb-scripts) |
+| doomcheck | Doom map checker, simulates a player walking through a map and reports bugs | - | [GitHub](https://github.com/DK1MI/doomcheck) |
+| Doom Mapping: How Maps Are Built | A tutorial/book on how Doom maps are built, explaining all internals as well as the tools used | [Post](/doom-mapping/) | – |
+| COZYDOOM.WAD | A Doom WAD that replaces monsters in Doom, plus a web based builder to create your own variant | [Post](/cozydoom-post/) | [WAD v1.1](/files/COZYDOOM_v1.1.WAD), [Builder](https://cozydoom.rz01.org) |
+| Doom WAD Logbook | The Doom WADs I have played and what I think of them | [Page](/doom-wad-logbook/) | – |
+
 
 ## Radio & Electronics Builds/Projects {#builds}
 
@@ -79,6 +92,7 @@ Below is a list of selected software and hardware projects that I have worked on
 
 | Project | Description | Blog Post | Code / Download |
 |---|---|---|---|
+| Kensington SlimBlade Pro Modifications | Three mods for the SlimBlade: hardwired button remapping, better bearings and a better ball  | [Post](/slimblade/) | – |
 | Game Boy Classic | Backlight mod and recapping of a Game Boy (DMG) | [Post](/dmg/) | – |
 | Baofeng DM-1701 M17 Mod | Hardware mod and OpenRTX firmware to use the DM-1701 for M17 | [Post](/m17-dm1701-mod/) | – |
 | Logitech MX Ergo | Replacing worn out button microswitches | [Post](/mx-ergo/) | – |
@@ -104,5 +118,4 @@ Below is a list of selected software and hardware projects that I have worked on
 | Project | Description | Blog Post | Code / Download |
 |---|---|---|---|
 | Paper Logbook | Printable A5 logbook template for amateur radio QSOs | [Post](/paper-logging/) | [PDF](/files/logbook_a5_v2.pdf), [ODS](/files/logbook_a5_v2.ods) |
-| Doom WAD Logbook | The Doom WADs I have played and what I think of them | [Page](/doom-wad-logbook/) | – |
 | Little Helper | A replica of Gyro Gearloose's Little Helper with a light bulb head | [Post](/little-helper/) | – |
