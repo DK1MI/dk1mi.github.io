@@ -28,7 +28,7 @@ Title                   : The Long Way Down
 Filename                : longway.wad
 Release dates           : v1.0 2026-12-14
                           v1.1 2026-12-15
-                          v1.2 2026-12-26
+                          v1.2 2026-12-18
 Author                  : odie
 Email Address           : doom@rz01.org
 Other Files By Author   : none, this is my first WAD ever
