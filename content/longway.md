@@ -3,7 +3,9 @@ title: A Doom II Megawad: The Long Way Down
 date: 2026-12-14
 ---
 
-*Update 2026-12-18:* Released version 1.2 with lots of improvements (see below) 
+*Update 2026-12-18:* Released version 1.2
+
+*Update 2026-12-21:* Released version 1.3
 
 I guess the time has come to release my very first Doom WAD - even if I feel unprepared for this. 
 It is a 31-map Megawad called "The Long Way Down" and comes in three episodes and one secret level. 
@@ -26,9 +28,10 @@ Primary purpose         : Single play (co-op works too)
 ===========================================================================
 Title                   : The Long Way Down
 Filename                : longway.wad
-Release dates           : v1.0 2026-12-14
-                          v1.1 2026-12-15
+Release dates           : v1.3 2026-12-21
                           v1.2 2026-12-18
+                          v1.1 2026-12-15
+                          v1.0 2026-12-14
 Author                  : odie
 Email Address           : doom@rz01.org
 Other Files By Author   : none, this is my first WAD ever
@@ -62,20 +65,24 @@ Additional Credits to   : Ola Björling (ukiro) for the OTEX 1.1 texture
                           Universal Doom Builder and SLADE
                           Mustangtel and stridertech for their feedback
 
-Changelog               : v1.1 // Changed all secret doors to open like
-                                  regular doors, added more hints, fixed
-                                  issues with monsters stuck in decorations
+Changelog               : v1.3 // Fixed the killspawn issue in map30
+                                  Fixed the soft lock in map23
+                                  Fixed the crusher issue in map29
                           v1.2 // Rebalanced all maps for UV and pistol starts
                                   Fixed a lot of texture bugs
                                   Added teleport-in room to fix door fighting
                                   Added custom title/credit/intermission screen
+                          v1.1 // Changed all secret doors to open like
+                                  regular doors, added more hints, fixed
+                                  issues with monsters stuck in decorations
+
 ===========================================================================
 * What is included *
 
 New levels              : 31 (MAP01-MAP31)
 Sounds                  : No
-Music                   : Yes: one original MIDI track for the intermission
-                          screen
+Music                   : Yes: one original MIDI track for the title and
+                          intermission screen
 Graphics                : OTEX 1.1 textures and flats (only the ones
                           the maps use)
 Dehacked/BEX Patch      : No
@@ -93,7 +100,7 @@ Single Player           : Designed for
 Cooperative 2-4 Player  : Yes: starts for players 1-4 in every map but balanced
                           for single play
 Deathmatch 2-4 Player   : No
-Other game styles       : -
+Other game styles       : Pistol starting is well supported
 Difficulty Settings     : Yes (easy, medium and hard each have their own
                           monsters, ammo and health)
 Jumping / crouching     : Not needed and not wanted
@@ -201,7 +208,8 @@ but I hate them a lot.
 * Music *
 
 The maps play Doom II's original music. The intermission screen between
-maps has its own original General MIDI track made by a friend of mine.
+maps and the title have their own original General MIDI track made by a 
+friend of mine.
 
 
 * Construction *
@@ -214,7 +222,7 @@ May Not Run With        : Vanilla Doom / Chocolate Doom (Boom specials,
                           OTEX texture sizes, map sizes). Ports without
                           UMAPINFO show Doom II's level names and use the
                           original MAP30 ending.
-Tested With             : dsda-doom v0.30.2 complevel 9
+Tested With             : dsda-doom v0.30.2
 
 
 * Copyright / Permissions *
