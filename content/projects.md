@@ -17,7 +17,6 @@ Below is a list of selected software and hardware projects that I have worked on
 | Project | Description | Blog Post | Code / Download |
 |---|---|---|---|
 | MikroTik: Forcing DNS through Pi-hole with automatic failover | Tutorial on how to enforce all DNS traffic to go through a Pi-Hole server on RouterOS | [Post](/routeros-pihole/) | - |
-| 10W QMX Transceiver | Build of a QMX Transceiver with the PA0RDT 10W mod | [Post](/qmx-10w/) | - |
 | Backupkrake | Self-hosted, centrally monitored backup solution for my home and remote servers | [Post](/backupkrake-post/) | [GitHub](https://github.com/DK1MI/backupkrake) |
 | rz01.org SSG | Dependency-free static site generator in Python 3 that builds this website | [Post](/ssg/) | [GitHub](https://github.com/DK1MI/dk1mi.github.io) |
 | Web SDR → Radio Sync | Chrome extension that syncs a WebSDR with my radio, shows POTA/SOTA/WWFF spots and logs to Cloudlog/Wavelog | [Post](/websdr-radio-sync/), [Update](/websdr-radio-sync-store/) | [GitHub](https://github.com/DK1MI/websdr-radio-sync), [Chrome Web Store](https://chromewebstore.google.com/detail/web-sdr-%E2%86%92-radio-sync/ijdhjmmjgenlhgceppmhopmajkjigfhh) |
@@ -59,6 +58,7 @@ Below is a list of selected software and hardware projects that I have worked on
 
 | Project | Description | Blog Post | Code / Download |
 |---|---|---|---|
+| 10W QMX Transceiver | Build of a QMX Transceiver with the PA0RDT 10W mod | [Post](/qmx-10w/) | - |
 | TS-570 Low Power Carrier Plug | Plug for the TS-570's tuner port that sends a low power carrier for tuning a remote ATU | [Post](/ts570-dummy-atu/) | - |
 | Hadley Telescope | 3D printable Newtonian telescope for my kids (and me) | [Post](/hadley-telescope/) | - |
 | CC1200 M17 Hotspot | Hot plate soldered Raspberry Pi hat acting as an M17 hotspot | [Post](/cc1200/) | [Upstream](https://github.com/M17-Project/CC1200_HAT-hw) |
